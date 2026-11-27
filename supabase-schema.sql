@@ -38,6 +38,13 @@ create policy "all_access" on kv
   using (true)
   with check (true);
 
+-- 2b. GRANT-привилегии для ролей anon и service_role.
+--     create table + enable RLS НЕ выдаёт права автоматически в свежих
+--     проектах Supabase — без GRANT REST API вернёт 42501 "permission
+--     denied for table kv" даже при корректной RLS-политике.
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.kv TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.kv TO service_role;
+
 -- ------------------------------------------------------------
 -- ВАРИАНТ B (если позже захотите ужесточить доступ):
 --   добавьте колонку owner и проверяйте её через JWT-клеймы.

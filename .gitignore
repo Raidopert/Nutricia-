@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# local env
+.env
+.env.local
+
+# node (если позже появится сборка)
+node_modules/

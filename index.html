@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Рацион">
 <meta name="description" content="Личный кабинет клиента нутрициолога: дневник питания, меню, вес, чат с врачом">
-<title>Рацион — кабинет нутрициолога</title>
+<title>Рацион © 2026 — кабинет нутрициолога</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -30,12 +30,19 @@ body{
   background:var(--bg); color:var(--text); font-size:16px; line-height:1.5;
   -webkit-font-smoothing:antialiased; padding-bottom:env(safe-area-inset-bottom);
 }
+/* Фон «светлое небо с облаками»: фиксированный слой под контентом,
+   белая вуаль сверху для читаемости. На экранах входа вуаль слабее (bg-clear). */
+.bg-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('bg-sky.jpg') center/cover no-repeat}
+.bg-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.42) 45%,rgba(255,255,255,.55) 100%)}
+.bg-sky.bg-clear::after{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.20) 55%,rgba(255,255,255,.36) 100%)}
 h1,h2,h3,h4{margin:0 0 .4em; font-weight:600; line-height:1.25}
 p{margin:0 0 .6em}
 button{font-family:inherit; cursor:pointer; border:none; background:none}
 input,select,textarea{font-family:inherit; font-size:16px; color:var(--text)}
 a{color:var(--primary-dark)}
-.app{max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh; background:var(--bg); position:relative}
+.app{max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh; background:rgba(255,255,255,.8); position:relative}
+/* Экраны входа: колонка прозрачная — небо видно в полную силу */
+.app.app-clear{background:transparent}
 
 /* Buttons */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 18px;
@@ -157,8 +164,15 @@ a{color:var(--primary-dark)}
 
 /* Tabs */
 .tabs{display:flex; background:var(--primary-light); border-radius:var(--radius-sm); padding:4px; margin-bottom:14px}
-.tabs button{flex:1; padding:9px; border-radius:8px; font-size:13px; font-weight:600; color:var(--muted)}
+.tabs button{flex:1; padding:9px 4px; border-radius:8px; font-size:12.5px; font-weight:600; color:var(--muted)}
 .tabs button.active{background:#fff; color:var(--primary-dark); box-shadow:var(--shadow)}
+/* бейдж непрочитанных сообщений */
+.unread-badge{display:inline-block; min-width:20px; height:20px; border-radius:10px; background:#EF4444; color:#fff; font-size:12px; font-weight:700; line-height:20px; text-align:center; padding:0 6px}
+.tabdot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#EF4444; margin-left:4px; vertical-align:2px}
+/* Выбор пола в анкетах: крупные сегменты ♀/♂ */
+.sexseg{display:flex;gap:8px}
+.sexseg button{flex:1;padding:12px;border-radius:var(--radius-sm);border:1.5px solid #D1D5DB;background:#fff;font-weight:600;font-size:14px;color:var(--muted)}
+.sexseg button.active{border-color:var(--primary);background:var(--primary-lighter);color:var(--primary-dark)}
 
 /* Modal */
 .modal-backdrop{position:fixed; inset:0; background:rgba(15,23,42,.5); z-index:50; display:flex; align-items:flex-end; justify-content:center}
@@ -207,9 +221,29 @@ a{color:var(--primary-dark)}
 .mt8{margin-top:8px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}
 .flex{display:flex}.gap8{gap:8px}.aic{align-items:center}.jcb{justify-content:space-between}
 .photo-thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;margin-right:8px}
+.file-chip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);border-radius:10px;padding:8px 12px;max-width:250px;color:#1e293b;text-decoration:none;font-size:13px;line-height:1.3}
+.file-chip:active{transform:scale(.98)}
+.file-chip .fi-ic{font-size:22px;flex-shrink:0}
+.file-chip .fi-name{word-break:break-all;font-weight:500}
+.file-chip .fi-meta{font-size:11px;color:#64748b;margin-top:2px}
+.habit-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.habit-row:last-of-type{border-bottom:none}
+.h-name{font-size:14.5px}
+.h-sub{font-size:12px;color:var(--muted)}
+.h-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:#fff;color:#fff;font-size:14px;line-height:1;flex-shrink:0;padding:0}
+.h-check.on{background:#10B981;border-color:#10B981}
+.scale-row{display:flex;gap:6px}
+.scale-chip{padding:9px 0;flex:1;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:14px;font-weight:600;color:var(--muted);text-align:center}
+.scale-chip.sel{background:var(--primary);border-color:var(--primary);color:#fff}
+.habit-grid{width:100%;border-collapse:collapse;font-size:13px}
+.habit-grid th,.habit-grid td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--border)}
+.habit-grid th:first-child,.habit-grid td.hg-name{text-align:left;font-size:12.5px;color:var(--text)}
+.habit-grid td.ok{color:#10B981}
+.habit-grid td.no,.habit-grid td.mut{color:#CBD5E1}
 </style>
 </head>
 <body>
+<div class="bg-sky"></div>
 <div class="app" id="app"></div>
 
 <script>
@@ -403,6 +437,61 @@ const GOALS = [
   {v:"keep", t:"Поддержание", adj:1.0},
   {v:"gain", t:"Набор массы", adj:1.12}
 ];
+/* Чек-лист привычек дня (клиент отмечает каждый день, врач видит стрик) */
+const HABITS = [
+  {k:"water",  t:"Вода — 8 стаканов",        s:"Вода",       auto:true},
+  {k:"steps",  t:"Шаги — 8 000+",            s:"Шаги"},
+  {k:"sleep",  t:"Сон — 7+ часов",           s:"Сон"},
+  {k:"veg",    t:"Овощи или салат в день",   s:"Овощи"},
+  {k:"noJunk", t:"Без сладкого и фастфуда",  s:"Без сладкого"}
+];
+/* Еженедельный опрос самочувствия (как в Nutrium): 4 шкалы 1–5, раз в неделю */
+const SURVEY_QS = [
+  {k:"energy", t:"Энергия в течение дня",  lo:"Совсем нет сил",          hi:"Полон сил"},
+  {k:"hunger", t:"Голод под контролем",    lo:"Постоянно голоден(на)",   hi:"Голод не мешает"},
+  {k:"mood",   t:"Настроение",             lo:"Очень плохо",             hi:"Отлично"},
+  {k:"diet",   t:"Соблюдение рациона",     lo:"Срывы почти каждый день", hi:"Соблюдал(а) всё"}
+];
+/* Понедельник недели, к которой относится дата (для опроса «раз в неделю») */
+function weekStart(dateStr){
+  const d = new Date((dateStr||todayStr())+"T12:00:00Z");
+  const dow = (d.getUTCDay()+6)%7; // пн=0
+  d.setUTCDate(d.getUTCDate()-dow);
+  return d.toISOString().slice(0,10);
+}
+/* Стрик: сколько дней подряд (с сегодня или вчера) выполнены ВСЕ привычки */
+function calcStreak(log){
+  log = log||{};
+  let s = 0;
+  const d = new Date(todayStr()+"T12:00:00Z");
+  const key = ()=>d.toISOString().slice(0,10);
+  const done = e=>!!e && HABITS.every(h=>!!e[h.k]);
+  if(!done(log[key()])) d.setUTCDate(d.getUTCDate()-1); // сегодня ещё не закрыт — начинаем со вчера
+  while(done(log[key()])){ s++; d.setUTCDate(d.getUTCDate()-1); if(s>366) break }
+  return s;
+}
+/* Автосписок покупок: суммируем граммовки каждого продукта из меню
+   (week=true — ключи w0..w6, иначе — меню конкретного дня dateKey) */
+function buildShoppingList(menuObj, week, dateKey){
+  menuObj = menuObj||{};
+  const totals = {};
+  const keys = week ? ["w0","w1","w2","w3","w4","w5","w6"] : [dateKey||todayStr()];
+  for(const k of keys){
+    for(const it of menuObj[k]||[]){
+      if(!it.name||!it.qty) continue;
+      totals[it.name] = (totals[it.name]||0) + it.qty;
+    }
+  }
+  const groups = {};
+  for(const name of Object.keys(totals)){
+    const f = FOOD_DB.find(x=>x.n===name);
+    const cat = f ? f.cat : "Прочее";
+    (groups[cat]=groups[cat]||[]).push({name, qty:totals[name]});
+  }
+  const order = FOOD_CATS.filter(c=>groups[c]);
+  const extra = Object.keys(groups).filter(c=>!FOOD_CATS.includes(c));
+  return [...order, ...extra].map(cat=>({cat, items:groups[cat].sort((a,b)=>b.qty-a.qty)}));
+}
 function calcNorms({sex,age,weight,height,activity,goal}){
   if(!sex||!age||!weight||!height) return null;
   let bmr = 10*weight + 6.25*height - 5*age;
@@ -432,27 +521,82 @@ function initials(name){return (name||"?").split(/\s+/).map(w=>w[0]).slice(0,2).
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 async function fileToDataUrl(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
 /* Загрузка фото в Supabase Storage (bucket chat-photos).
-   Сжимает до max 1000px / JPEG 0.7 — чтобы не тратить место и трафик.
-   Возвращает публичный URL. Если Storage недоступен (нет bucket/policy
-   или нет сети) — fallback на base64 (работает офлайн, но распухает kv). */
+   Основной путь: Storage — в kv попадает только короткий URL (чат и
+   синхронизация остаются лёгкими). Сжимаем до 1600px / JPEG 0.82 —
+   заметно лучше качество, чем прежние 1000px / 0.7; файлы-исходники
+   до ~10 МБ. Если Storage недоступен (не выполнен SQL-патч bucket'а,
+   нет сети) — fallback на base64, но только для небольших файлов,
+   крупные дожимаем сильнее, чтобы не распухала база. */
+const PHOTO_MAX_DIM = 1600, PHOTO_QUALITY = 0.82;
+const PHOTO_MAX_BYTES = 5*1024*1024, PHOTO_FALLBACK_BYTES = 1.2*1024*1024;
 async function uploadPhoto(file){
-  // 1. Сжимаем через canvas
-  const compressed = await compressImage(file, 1000, 0.7);
-  const blob = compressed.blob;
-  const ext = compressed.ext;
   const sb = await ensureSupabase();
+  // 1. Сжимаем через canvas (если браузер не декодирует формат — берём исходник)
+  let blob = file, ext = (file.name.split(".").pop()||"jpg").toLowerCase();
+  try{
+    const c1 = await compressImage(file, PHOTO_MAX_DIM, PHOTO_QUALITY);
+    if(c1 && c1.blob){ blob = c1.blob; ext = c1.ext; }
+    if(blob.size > PHOTO_MAX_BYTES){
+      const c2 = await compressImage(file, 1200, 0.7);
+      if(c2 && c2.blob && c2.blob.size < blob.size){ blob = c2.blob; ext = c2.ext; }
+    }
+  }catch(e){ console.warn("compress failed, use original", e) }
+  // 2. Storage — приоритетный путь
   if(sb){
     try{
       const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-      const { error } = await sb.storage.from("chat-photos").upload(path, blob, {contentType: blob.type, upsert:false});
+      const { error } = await sb.storage.from("chat-photos").upload(path, blob, {contentType: blob.type||"image/jpeg", upsert:false});
       if(!error){
         return sb.storage.from("chat-photos").getPublicUrl(path).data.publicUrl;
       }
       console.warn("storage upload failed, fallback to base64", error);
     }catch(e){ console.warn("uploadPhoto storage error", e) }
   }
-  // fallback: base64 (распухает kv, но работает без Storage)
-  return await fileToDataUrl(blob);
+  // 3. Fallback: base64 в kv (распухает базу) — крупные файлы дожимаем сильнее
+  try{
+    if(blob.size <= PHOTO_FALLBACK_BYTES) return await fileToDataUrl(blob);
+    const c3 = await compressImage(file, 900, 0.62);
+    return await fileToDataUrl(c3.blob||blob);
+  }catch(e){ return await fileToDataUrl(blob) }
+}
+/* Загрузка ЛЮБОГО файла-документа (pdf, docx, xlsx, аудио...) в чат.
+   Bucket chat-photos — общий для вложений; SQL-патч v3 расширяет
+   список разрешённых mime и лимит до 15 МБ. Без облака — base64
+   fallback только для файлов до 1.2 МБ (иначе не отправить). */
+const FILE_MAX_BYTES = 15*1024*1024;
+async function uploadFileAny(file){
+  if(file.size > FILE_MAX_BYTES) throw new Error("Файл больше 15 МБ — сожмите или разбейте его");
+  const sb = await ensureSupabase();
+  if(sb){
+    try{
+      const ext = (file.name.split(".").pop()||"bin").toLowerCase();
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+      const { error } = await sb.storage.from("chat-photos").upload(path, file, {contentType: file.type||"application/octet-stream", upsert:false});
+      if(!error) return sb.storage.from("chat-photos").getPublicUrl(path).data.publicUrl;
+      console.warn("file upload failed, fallback base64", error);
+    }catch(e){ console.warn("uploadFileAny storage error", e) }
+  }
+  if(file.size <= PHOTO_FALLBACK_BYTES) return await fileToDataUrl(file);
+  throw new Error("Облако недоступно: файлы больше ~1 МБ нужно отправлять при интернете (или выполнить SQL-патч v3 для документов)");
+}
+/* Иконка и человекочитаемый размер для чипа файла */
+function fileIcon(name, type){
+  const n=(name||"").toLowerCase();
+  if(n.endsWith(".pdf")) return "📕";
+  if(/\.(doc|docx|rtf|odt)$/.test(n)) return "📘";
+  if(/\.(xls|xlsx|csv|ods)$/.test(n)) return "📊";
+  if(/\.(ppt|pptx)$/.test(n)) return "📙";
+  if(/\.(mp3|m4a|wav|ogg)$/.test(n)) return "🎵";
+  if(/\.(mp4|mov|webm)$/.test(n)) return "🎬";
+  if(/\.(zip|rar|7z)$/.test(n)) return "🗜";
+  if((type||"").startsWith("audio/")) return "🎵";
+  return "📄";
+}
+function fmtSize(b){
+  if(b==null) return "";
+  if(b<1024) return b+" Б";
+  if(b<1048576) return (b/1024).toFixed(b<10240?1:0)+" КБ";
+  return (b/1048576).toFixed(1)+" МБ";
 }
 /* Сжатие изображения через canvas. Возвращает {blob, ext}. */
 async function compressImage(file, maxDim, quality){
@@ -506,6 +650,15 @@ async function idbDel(key){
   _db=_db||await idbOpen();
   return new Promise((res,rej)=>{const tx=_db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)});
 }
+/* Сериализация циклов «прочитать → изменить → записать» (счётчик воды,
+   галочки привычек и покупок): два быстрых клика иначе теряют обновления,
+   т.к. оба читают старое значение до записи первого. */
+let _idbQueue = Promise.resolve();
+function idbQueue(fn){
+  const p = _idbQueue.then(fn);
+  _idbQueue = p.catch(()=>{});
+  return p;
+}
 
 /* ---------- Глобальное состояние ---------- */
 const state = {
@@ -524,6 +677,149 @@ const Session = {
   async get(){ return (await idbGet("session"))||null },
   async set(s){ s?await idbSet("session",s):await idbDel("session") },
 };
+/* ---------- Выход из кабинета (врач и клиент, кнопка внизу «Настроек») ---------- */
+async function doLogout(){
+  if(!confirm("Выйти из кабинета?\n\nДанные сохранятся: у врача — в облаке, у клиента — в его кабинете. Вернуться можно по коду кабинета.")) return;
+  stopDoctorAlerts();
+  applyBrand(null);
+  const u = state.user;
+  if(u && u.role==="client" && u.id){
+    // запоминаем недавний вход — чтобы вернуться без повторной анкеты (без дублей у врача)
+    const logins = ((await idbGet("logins_client"))||[]).filter(x=>x.cid!==u.id);
+    logins.push({cid:u.id, at:Date.now()});
+    await idbSet("logins_client", logins.slice(-3));
+  }
+  await Session.set(null);
+  state.user = null; state.admin = false; state.sub = {};
+  document.title = "Рацион © 2026 — кабинет нутрициолога";
+  navigate("login");
+  toast("Вы вышли из кабинета");
+}
+/* ---------- Напоминания клиенту: вес утром, дневник вечером ---------- */
+/* Отложенные push — через TimestampTrigger (Chrome/Android, установленное
+   PWA показывают их даже при закрытом приложении). Где не поддерживается —
+   мягкий баннер при входе (проверка заполненности за сегодня). */
+const REMIND_DEF = {enabled:true, weightTime:"08:30", diaryTime:"20:00"};
+async function getRemindCfg(){ return Object.assign({}, REMIND_DEF, (await idbGet("reminders:cfg"))||{}) }
+async function setRemindCfg(cfg){ await idbSet("reminders:cfg", cfg) }
+function remindSupported(){
+  return "serviceWorker" in navigator && window.Notification
+    && ("showTrigger" in (window.ServiceWorkerRegistration?.prototype||{}) || "TimestampTrigger" in window);
+}
+async function scheduleReminders(){
+  try{
+    const c = state.user;
+    if(!c || c.role!=="client" || !window.Notification || Notification.permission!=="granted") return;
+    const cfg = await getRemindCfg();
+    if(!cfg.enabled || !remindSupported()) return;
+    const reg = await navigator.serviceWorker.ready;
+    // стираем старые (в т.ч. ещё не показанные отложенные) и планируем заново
+    try{ (await reg.getNotifications({includeTriggered:true})).forEach(n=>n.close()) }catch(e){}
+    const icon = "./icons/icon-192.png";
+    const plan = (hhmm, title, body, dayOff)=>{
+      const t = new Date(); t.setDate(t.getDate()+dayOff);
+      const [h,m] = String(hhmm||"").split(":").map(Number);
+      if(!Number.isFinite(h)) return;
+      t.setHours(h, m||0, 0, 0);
+      if(t.getTime() <= Date.now()) return;
+      reg.showNotification(title, {body, tag:"ration-remind", showTrigger:new TimestampTrigger(t.getTime()), icon, badge:icon, data:{url:"./index.html"}}).catch(()=>{});
+    };
+    [0,1].forEach(off=>{
+      plan(cfg.weightTime, "⚖️ Взвешивание", "Доброе утро! Встаньте на весы и запишите вес — график обновится сам.", off);
+      plan(cfg.diaryTime,  "📔 Дневник питания", "Вечерний ритуал: заполните дневник за сегодня — врач увидит вашу дисциплину.", off);
+    });
+  }catch(e){ console.warn("scheduleReminders", e) }
+}
+/* Баннер при входе: дневник/вес за сегодня не заполнены, время подошло */
+async function reminderBanner(){
+  try{
+    const c = state.user;
+    if(!c || c.role!=="client") return null;
+    const cfg = await getRemindCfg();
+    if(!cfg.enabled) return null;
+    const now = new Date(); const hm = now.getHours()*60 + now.getMinutes();
+    const p = s=>{ const [h,m]=String(s||"").split(":").map(Number); return (h||0)*60+(m||0) };
+    const today = todayStr();
+    const w = await Store.getWeight(c.id);
+    if(!w.some(x=>x.date===today) && hm>=p(cfg.weightTime) && hm < p(cfg.diaryTime)-60)
+      return {t:"⚖️ Вы сегодня ещё не взвешивались", act:"client_weight", btn:"Записать вес"};
+    const diary = await Store.getDiary(c.id, today);
+    if(!diary.length && hm>=p(cfg.diaryTime)-60)
+      return {t:"📔 Дневник за сегодня ещё не заполнен", act:"client_diary", btn:"Заполнить дневник"};
+    return null;
+  }catch(e){ return null }
+}
+/* ---------- Недельный отчёт врача по клиенту (последние 7 дней) ---------- */
+const isoDay = i => new Date(Date.now() - i*864e5).toISOString().slice(0,10);
+async function computeWeeklyReport(c){
+  const dates=[]; for(let i=6;i>=0;i--) dates.push(isoDay(i));
+  const norms=c.norms||{kcal:0,protein:0,fat:0,carb:0};
+  let loggedDays=0, kTot=0, pTot=0, fTot=0, cTot=0, waterDays=0;
+  const hb={steps:0, sleep:0, veg:0, noJunk:0};
+  const habitLog=await Store.getHabitLog(c.id);
+  for(const ds of dates){
+    const arr=await Store.getDiary(c.id, ds);
+    if(arr.length){
+      loggedDays++;
+      kTot+=arr.reduce((s,x)=>s+x.kcal,0); pTot+=arr.reduce((s,x)=>s+x.p,0);
+      fTot+=arr.reduce((s,x)=>s+x.f,0);   cTot+=arr.reduce((s,x)=>s+x.c,0);
+    }
+    const hl=habitLog[ds]||{};
+    for(const k in hb) if(hl[k]) hb[k]++;
+    if(hl.water) waterDays++;
+  }
+  const w=await Store.getWeight(c.id);
+  const last7=w.filter(x=>x.date>=dates[0]);
+  let wStart=null, wEnd=null, wDelta=null;
+  if(last7.length>=2){ wStart=last7[0].weight; wEnd=last7[last7.length-1].weight; wDelta=round1(wEnd-wStart) }
+  const last=w.length?w[w.length-1].weight:null;
+  const avg=k=>loggedDays?round1(k/loggedDays):0;
+  const lines=[];
+  lines.push(`Отчёт за ${fmtDate(dates[0])} — ${fmtDate(dates[6])}:`);
+  lines.push(`• Дневник вели ${loggedDays} из 7 дней.`);
+  if(loggedDays) lines.push(`• Среднее за день с записью: ${avg(kTot)} ккал (норма ${norms.kcal||"—"}), Б ${avg(pTot)}/${norms.protein||"—"} г, Ж ${avg(fTot)}/${norms.fat||"—"} г, У ${avg(cTot)}/${norms.carb||"—"} г.`);
+  lines.push(`• Привычки — вода ${waterDays}/7, шаги ${hb.steps}/7, сон ${hb.sleep}/7, овощи ${hb.veg}/7, без сладкого ${hb.noJunk}/7.`);
+  if(wDelta!==null) lines.push(`• Вес за неделю: ${wStart} → ${wEnd} кг (${wDelta>0?"+":""}${wDelta} кг).`);
+  else if(last!==null && w.length && last7.length===1) lines.push(`• Записей веса за неделю: 1 (${last} кг) — попросите клиента взвешиваться ежедневно.`);
+  if(c.targetWeight && last!==null){
+    const left=round1(last-c.targetWeight);
+    lines.push(left>0?`• До цели ${c.targetWeight} кг осталось ${left} кг.`:left<0?`• Цель ${c.targetWeight} кг достигнута и превышена на ${round1(-left)} кг.`:`• Цель ${c.targetWeight} кг достигнута!`);
+  }
+  return {loggedDays, avg:{k:avg(kTot),p:avg(pTot),f:avg(fTot),c:avg(cTot)},
+          hb, waterDays, wStart, wEnd, wDelta, last, period:[dates[0],dates[6]], text:lines.join("\n")};
+}
+/* ---------- Бэкап кабинета врача: скачать / восстановить ---------- */
+const BACKUP_PREFIXES = ["messages:","info:","notes:","weight:","habits:","menu:","menu:meta:","custom:","shopping:","survey:","meas:"];
+async function collectBackup(){
+  const doctor = await Store.getDoctor();
+  if(!doctor || !doctor.code) throw new Error("Нет активного кабинета для бэкапа");
+  const code = doctor.code;
+  const raw = (await idbGet("clients:"+code))||[];
+  const cids = raw.map(x=>typeof x==="string"?x:(x&&x.id)).filter(Boolean);
+  const all = (await idbKeys()).map(String);
+  const keys = new Set(["user:doctor","doctor:"+code,"clients:"+code]);
+  for(const k of all){
+    for(const cid of cids){
+      if(k==="user:"+cid || k.startsWith("diary:"+cid+":") || BACKUP_PREFIXES.some(p=>k.startsWith(p+cid))){ keys.add(k); break }
+    }
+  }
+  const data={};
+  for(const k of keys){ const v=await idbGet(k); if(v!==undefined && v!==null) data[k]=v }
+  return {v:1, app:"Рацион", at:new Date().toISOString(), code, doctor:doctor.name||"", data};
+}
+async function restoreBackup(json){
+  const b = typeof json==="string"?JSON.parse(json):json;
+  if(!b || b.v!==1 || !b.data) throw new Error("Это не файл бэкапа «Рацион» (v1)");
+  const doctor = await Store.getDoctor();
+  let n=0;
+  for(const k in b.data){
+    const v=b.data[k];
+    await idbSet(k,v);
+    if(await ensureSupabase()) await sbUpsert(k,v);
+    n++;
+  }
+  return n;
+}
 
 /* ---------- API хранилища: унифицированный доступ к данным ---------- */
 /*
@@ -567,6 +863,16 @@ const Store = {
   async setNotes(cid,t){ await idbSet(`notes:${cid}`,t) },
   async getCustom(cid){ return (await idbGet(`custom:${cid}`))||[] },
   async setCustom(cid,arr){ await idbSet(`custom:${cid}`,arr) },
+  async getWater(cid,date){ return (await idbGet(`water:${cid}:${date}`))||0 },
+  async setWater(cid,date,glasses){ await idbSet(`water:${cid}:${date}`,glasses) },
+  async getMeas(cid){ return (await idbGet(`meas:${cid}`))||[] },
+  async setMeas(cid,arr){ await idbSet(`meas:${cid}`,arr) },
+  async getSurvey(cid){ return (await idbGet(`survey:${cid}`))||[] },
+  async setSurvey(cid,arr){ await idbSet(`survey:${cid}`,arr) },
+  async getHabitLog(cid){ return (await idbGet(`habits:${cid}`))||{} },
+  async setHabitLog(cid,log){ await idbSet(`habits:${cid}`,log) },
+  async getShopping(cid){ return (await idbGet(`shopping:${cid}`))||{checked:{}} },
+  async setShopping(cid,o){ await idbSet(`shopping:${cid}`,o) },
   // перебрать все ключи с префиксом (для синхронизации/экспорта)
   async keys(prefix){ const all=await idbKeys(); return all.filter(k=>String(k).startsWith(prefix)).map(k=>String(k)) },
   async exportAll(){
@@ -582,6 +888,165 @@ const Store = {
    приложение подключается к облаку само. */
 const EMBEDDED_SB_URL = "https://utxcjvgskntcfnjoxixs.supabase.co";
 const EMBEDDED_SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV0eGNqdmdza250Y2Zuam94aXhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3ODAxMjUsImV4cCI6MjExMTM1NjEyNX0.2SpFqskH1LNsSrw4i3M1UzGLbDVtGpKHmGPdDUAAgao";
+/* Модель доступа: приложение распространяется через врачей.
+   - Кабинет врача создаёт ТЕХПОДДЕРЖКА (админ): doctor:<код> -> {name, spec, code, active}
+     и передаёт врачу код кабинета (например RD-A7K2M9).
+   - Врач входит ТОЛЬКО по коду кабинета (саморегистрации нет).
+   - Клиент подключается ТОЛЬКО по коду кабинета своего врача; список клиентов
+     кабинета хранится в clients:<код>, профиль клиента — user:<id>.
+   - Код техподдержки открывает админ-панель (создание/блокировка врачей, клиенты).
+   ВНИМАНИЕ: смените ADMIN_CODE перед публичным распространением. */
+const ADMIN_CODE = "NUTRI-ADMIN-2026";
+/* Правообладатель (замените на своё имя / юрлицо перед распространением) */
+const APP_OWNER = "Владелец приложения «Рацион»";
+/* ---------- Тарифы кабинетов: лимит активных клиентов ---------- */
+const PLANS = {demo:{max:2,label:"Демо"}, std:{max:20,label:"Стандарт"}, pro:{max:100,label:"Про"}};
+function planMax(plan){ return (PLANS[plan]||PLANS.demo).max }
+function planLabel(plan){ return (PLANS[plan]||PLANS.demo).label }
+/* ---------- Брендинг кабинета: цвет и эмодзи-лого в клиентской части ---------- */
+function hexMix(hex, target, k){ // смешать hex с target ("w"=белый,"b"=чёрный) долей k
+  const n = parseInt(hex.slice(1),16);
+  const r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+  const t = target==="w"?255:0;
+  const m=v=>Math.round(v+(t-v)*k);
+  return "#"+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+function applyBrand(brand){
+  const root = document.documentElement.style;
+  if(!brand||!brand.color){
+    ["--primary","--primary-dark","--primary-light","--primary-lighter","--shadow-lg"].forEach(p=>root.removeProperty(p));
+    state.brand=null; return;
+  }
+  state.brand = brand;
+  const c = brand.color;
+  root.setProperty("--primary", c);
+  root.setProperty("--primary-dark", hexMix(c,"b",0.18));
+  root.setProperty("--primary-light", hexMix(c,"w",0.82));
+  root.setProperty("--primary-lighter", hexMix(c,"w",0.93));
+  root.setProperty("--shadow-lg", `0 10px 30px ${c}1F`);
+}
+/* Профиль кабинета из облака: doctor:<код> — тариф, брендинг, статус */
+async function getDoctorRec(code){
+  if(!code) return null;
+  try{ return await sbFetch("doctor:"+code) }catch(e){ return null }
+}
+/* ---------- QR-код ссылки (без библиотек: генерирует сервис qrserver;
+   если сети нет — показываем текстовый код) ---------- */
+function qrImg(link, size=400){
+  return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=14&color=15-23-42&bgcolor=255-255-255&data=${encodeURIComponent(link)}`;
+}
+async function downloadQr(link, name){
+  try{
+    const r = await fetch(qrImg(link,500));
+    const blob = await r.blob();
+    const bmp = await createImageBitmap(blob);
+    const cnv = document.createElement("canvas"); cnv.width=bmp.width; cnv.height=bmp.height;
+    const cx = cnv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cnv.width,cnv.height); cx.drawImage(bmp,0,0);
+    const a=document.createElement("a"); a.href=cnv.toDataURL("image/png"); a.download=name; a.click();
+    toast("QR сохранён в файлы");
+  }catch(e){ window.open(qrImg(link,500), "_blank"); toast("Открыл QR в новой вкладке — удерживайте и «Сохранить»") }
+}
+/* ---------- Уведомления врачу о новых сообщениях клиентов ---------- */
+let ALERT_TIMER=null, ALERT_LAST={};
+function doctorBeep(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    [[880,0],[660,.18]].forEach(([f,t])=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=f; o.type="sine"; g.gain.value=.15;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.16);
+    });
+  }catch(e){}
+}
+function stopDoctorAlerts(){ if(ALERT_TIMER){ clearInterval(ALERT_TIMER); ALERT_TIMER=null; ALERT_LAST={} } }
+window.addEventListener("beforeunload", stopDoctorAlerts);
+function startDoctorAlerts(clients){
+  stopDoctorAlerts();
+  const myIds = clients.map(c=>c.id);
+  // сразу после входа фиксируем текущие непрочитанные — не уведомляем о старых
+  (async()=>{
+    try{
+      const all = await sbFetchAll("messages:");
+      for(const k in all){
+        const cid = k.slice("messages:".length);
+        if(!myIds.includes(cid)) continue;
+        const msgs = Array.isArray(all[k])?all[k]:[];
+        ALERT_LAST[cid]=msgs.filter(m=>m.from==="client"&&!m.read).length;
+      }
+    }catch(e){}
+  })();
+  ALERT_TIMER = setInterval(async ()=>{
+    if(!await ensureSupabase() || !state.user || state.user.role!=="doctor") return;
+    try{
+      const all = await sbFetchAll("messages:");
+      let totalNew=0, hit=null;
+      for(const k in all){
+        const cid = k.slice("messages:".length);
+        if(!myIds.includes(cid)) continue;
+        const msgs = Array.isArray(all[k])?all[k]:[];
+        const unread = msgs.filter(m=>m.from==="client"&&!m.read);
+        totalNew += unread.length;
+        if(unread.length && unread.length>(ALERT_LAST[cid]||0)){
+          const last = unread[unread.length-1];
+          const c = clients.find(x=>x.id===cid);
+          hit = {name:(c&&c.name)||"Клиент", body:String(last.text ? last.text : last.photo ? "📷 Фото" : last.file ? "📎 Документ: "+(last.fname||"") : "").slice(0,120)};
+        }
+        ALERT_LAST[cid]=unread.length;
+      }
+      document.title = totalNew ? `(${totalNew}) Рацион` : "Рацион © 2026 — кабинет нутрициолога";
+      if(hit){
+        doctorBeep();
+        if(window.Notification && Notification.permission==="granted"){
+          try{ new Notification("💬 "+hit.name, {body:hit.body, tag:"ration-msg"}) }catch(e){}
+        }
+      }
+    }catch(e){ console.warn("alerts", e) }
+  }, 45000);
+}
+/* ---------- Экспорт плана клиента в PDF (печать → «Сохранить как PDF»;
+   кириллица идеальна, без тяжёлых библиотек) ---------- */
+async function getPlanItems(cid, date){
+  const menu = await Store.getMenu(cid);
+  const meta = await Store.getMenuMeta(cid);
+  if(meta.mode==="week"){
+    const d = date||todayStr();
+    const dow = (new Date(d+"T12:00:00").getDay()+6)%7;
+    return menu["w"+dow]||[];
+  }
+  return menu[date||todayStr()]||[];
+}
+async function printClientPlan(c, date){
+  const doctor = (await Store.getDoctor())||{};
+  const items = await getPlanItems(c.id, date);
+  const meals = ["Завтрак","Обед","Перекус","Ужин"];
+  const d = date||todayStr();
+  const row=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`;
+  document.body.insertAdjacentHTML("beforeend", `<div id="print_area">
+    <h1>План питания — ${esc(c.name)}</h1>
+    <div class="pa-sub">${doctor.name?("Кабинет: "+esc(doctor.name)+(doctor.spec?", "+esc(doctor.spec):"")+" · "):""}${new Date(d+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</div>
+    <h2>Рекомендуемые нормы</h2>
+    <table>${c.norms?row("Калории",c.norms.kcal+" ккал/день")+row("Белки",c.norms.protein+" г")+row("Жиры",c.norms.fat+" г")+row("Углеводы",c.norms.carb+" г")+row("Базовый обмен",c.norms.bmr+" ккал"):"<tr><td>Анкета заполнена не полностью</td></tr>"}</table>
+    <table>${row("Цель",esc(GOALS.find(g=>g.v===c.goal)?.t||"—"))+(c.targetWeight?row("Желаемый вес",c.targetWeight+" кг"):"")+(c.alerg?row("Ограничения",esc(c.alerg)):"")+(c.activity?row("Активность",esc((ACTIVITY.find(x=>x.v===c.activity)||{}).t||"—")):"")}</table>
+    <h2>Меню на день</h2>
+    ${items.length?meals.map(m=>{ const its=items.filter(x=>x.meal===m); return its.length?`<h3>${m}</h3><ul>${its.map(it=>`<li>${esc(it.name)} — ${it.qty} г</li>`).join("")}</ul>`:"" }).join(""):"<p>Меню пока не назначено — врач наполнит его в вашем кабинете.</p>"}
+    <div class="pa-note">Рекомендации: пейте воду в течение дня, ешьте без спешки. При дискомфорте или аллергических реакциях сообщите врачу в чате.</div>
+    <div class="pa-foot">«Рацион» © 2026 ${esc(APP_OWNER)}. Все права защищены. План носит рекомендательный характер и не заменяет консультацию врача.</div>
+  </div><style id="print_css">@media print{ body>*{display:none!important} body{background:#fff} #print_area{display:block!important;padding:24px;font-family:Georgia,'Times New Roman',serif;color:#111} #print_area h1{font-size:22px;margin:0 0 4px} #print_area h2{font-size:15px;margin:16px 0 6px;border-bottom:1.5px solid #999;padding-bottom:3px} #print_area h3{font-size:13px;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.5px} #print_area .pa-sub{color:#555;font-size:12px;margin-bottom:10px} #print_area table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px} #print_area td{padding:4px 6px;border-bottom:1px solid #ddd} #print_area td:last-child{text-align:right;font-weight:600} #print_area ul{margin:0 0 8px 16px;padding:0;font-size:12px} #print_area li{margin-bottom:3px} #print_area .pa-note{font-size:11px;background:#f2f7fa;padding:8px 10px;border-radius:6px;margin:10px 0} #print_area .pa-foot{font-size:10px;color:#777;margin-top:16px;border-top:1px solid #ccc;padding-top:6px} } @media screen{ #print_area{display:none} }</style>`);
+  window.print();
+  setTimeout(()=>{ document.getElementById("print_area")?.remove(); document.getElementById("print_css")?.remove() }, 800);
+}
+const CAB_SYMBOLS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // без O/0/1/I — не путаются при вводе
+function genCabCode(){
+  let s = "";
+  for(let i=0;i<6;i++) s += CAB_SYMBOLS[Math.floor(Math.random()*CAB_SYMBOLS.length)];
+  return "RD-" + s;
+}
+async function sbDeleteKey(key){
+  const sb = await ensureSupabase();
+  if(!sb) return;
+  try{ await sb.from("kv").delete().eq("key", key) }catch(e){ console.warn("sbDelete", key, e) }
+}
 let SB_LOADED=false, SB_LIB=null;
 async function loadSupabaseLib(){
   if(SB_LOADED) return SB_LIB;
@@ -622,7 +1087,9 @@ async function sbFetch(key){
   try{
     const {data,error} = await sb.from("kv").select("value").eq("key",key).maybeSingle();
     if(error||!data) return undefined;
-    return JSON.parse(data.value);
+    // приложение пишет строку (JSON.stringify), но значение могло быть записано
+    // извне как нативный jsonb (массив/объект) — умеем читать оба формата
+    return typeof data.value==="string" ? JSON.parse(data.value) : data.value;
   }catch(e){ return undefined }
 }
 async function sbFetchAll(prefix){
@@ -631,19 +1098,38 @@ async function sbFetchAll(prefix){
   try{
     const {data,error} = await sb.from("kv").select("key,value").like("key",prefix+"%");
     if(error||!data) return {};
-    const out={}; for(const r of data){ try{out[r.key]=JSON.parse(r.value)}catch{} }
+    const out={};
+    for(const r of data){
+      try{ out[r.key] = typeof r.value==="string" ? JSON.parse(r.value) : r.value }catch{}
+    }
     return out;
   }catch(e){ return {} }
 }
-/* Полная синхронизация профиля клиента: анкета + текущий вес + список ids.
-   Вызывается при регистрации и при входе клиента — чтобы врач с другого
-   устройства гарантированно увидел нового клиента. */
+/* Полная синхронизация профиля клиента: анкета + список клиентов кабинета.
+   Вызывается при подключении и при входе клиента — чтобы врач с другого
+   устройства гарантированно увидел нового клиента.
+   Список кабинета — clients:<код врача>; старый общий "clients" — наследие
+   прежних версий (клиенты без doctorCode попадают туда же, как раньше). */
 async function sbSyncClient(client){
   if(!await ensureSupabase()) return;
   await sbUpsert("user:"+client.id, client);
-  const ids = await Store.getClientIds();
-  if(!ids.includes(client.id)){ ids.push(client.id); await Store.setClientIds(ids) }
-  await sbUpsert("clients", ids);
+  const key = "clients:"+(client.doctorCode||"");
+  // старые клиенты без doctorCode (до модели кабинетов) — только профиль, список не трогаем
+  if(!client.doctorCode) return;
+  const ids = (await idbGet(key))||[];
+  if(!ids.includes(client.id)){ ids.push(client.id); await idbSet(key, ids) }
+  // СЛИЯНИЕ с облачным списком: клиент с нового устройства имеет локальный
+  // список только со своим id — без слияния он затёр бы чужие id в облаке.
+  try{
+    const remote = await sbFetch(key);
+    if(Array.isArray(remote)){
+      const merged = [...new Set([...remote, ...ids])];
+      await idbSet(key, merged);
+      await sbUpsert(key, merged);
+    } else {
+      await sbUpsert(key, ids);
+    }
+  }catch(e){ console.warn("clients merge skipped", e) }
 }
 /* Подтянуть из облака все данные клиента (дневник, вес, меню, чат, заметки) —
    для врача при открытии карточки и для клиента при входе. */
@@ -663,6 +1149,10 @@ async function sbPullClientData(cid){
     ["menu:"+cid, v=>Store.setMenu(cid,v)],
     ["notes:"+cid, v=>Store.setNotes(cid,v)],
     ["custom:"+cid, v=>Store.setCustom(cid,v)],
+    ["meas:"+cid, v=>Store.setMeas(cid,v)],
+    ["survey:"+cid, v=>Store.setSurvey(cid,v)],
+    ["habits:"+cid, v=>Store.setHabitLog(cid,v)],
+    ["shopping:"+cid, v=>Store.setShopping(cid,v)],
   ];
   for(const [key,setter] of pairs){
     const v = await sbFetch(key);
@@ -677,23 +1167,39 @@ async function sbPullClientData(cid){
 const app = ()=>document.getElementById("app");
 
 function render(){
-  const a = app();
-  a.innerHTML = "";
+  /* Защита от гонки асинхронных экранов: каждый render() рисует в свежий
+     контейнер. Если во время await старого экрана пришёл новый render(),
+     старый допишет контент в отсоединённый узел — DOM не перезаписывается. */
+  const root = app();
+  const a = document.createElement("div");
+  root.innerHTML = "";
+  root.appendChild(a);
   const r = state.route;
+  const sky = document.querySelector(".bg-sky");
+  if(sky) sky.classList.toggle("bg-clear", ["login","login_client","login_doctor"].includes(r));
+  const appEl = document.querySelector(".app");
+  if(appEl) appEl.classList.toggle("app-clear", ["login","login_client","login_doctor"].includes(r));
   if(r==="setup") return renderSetup(a);
   if(r==="login") return renderLogin(a);
   if(r==="login_doctor") return renderLoginDoctor(a);
   if(r==="login_client") return renderLoginClient(a);
   if(r==="doctor_home") return renderDoctorHome(a);
+  if(r==="admin") return renderAdmin(a);
   if(r==="doctor_client") return renderDoctorClient(a);
   if(r==="doctor_menu") return renderDoctorMenu(a);
   if(r==="settings") return renderSettings(a);
   if(r==="client_home") return renderClientHome(a);
   if(r==="client_diary") return renderClientDiary(a);
   if(r==="client_menu") return renderClientMenu(a);
+  if(r==="client_weekmenu") return renderClientWeekMenu(a);
+  if(r==="client_shopping") return renderClientShopping(a);
   if(r==="client_weight") return renderClientWeight(a);
+  if(r==="client_habits") return renderClientHabits(a);
+  if(r==="client_survey") return renderClientSurvey(a);
   if(r==="client_chat") return renderClientChat(a);
+  if(r==="client_health") return renderClientHealth(a);
   if(r==="client_profile") return renderClientProfile(a);
+  if(r==="client_settings") return renderClientSettings(a);
   a.innerHTML = `<div class="center-screen"><p>Экран не найден: ${esc(r)}</p></div>`;
 }
 
@@ -791,42 +1297,51 @@ create policy "all" on kv for all using (true) with check (true);</pre>
 }
 
 /* ---------- LOGIN: выбор роли + создание профиля ---------- */
+/* ---------- Выбор пола: крупные сегменты вместо мелкого select ---------- */
 function renderLogin(a){
   a.innerHTML = `
     <div class="center-screen">
       <div class="logo-big">Р</div>
       <h1 style="font-size:22px">С чего начнём?</h1>
-      <p class="muted" style="margin-bottom:24px">Выберите, кто вы в этом приложении</p>
+      <p class="muted" style="margin-bottom:24px">Вход — по коду кабинета. Приложение работает через врачей: код выдаёт врач или техподдержка.</p>
       <div style="width:100%;max-width:340px">
         <button class="btn btn-primary mb10" id="b_doc">Я врач-нутрициолог</button>
-        <p class="hint center mb16">Управляю клиентами, меню, чатом и заметками.</p>
+        <p class="hint center mb16">Вход по коду кабинета, выданному техподдержкой.</p>
         <button class="btn btn-outline" id="b_cli">Я клиент</button>
-        <p class="hint center">Веду дневник питания, следую меню врача, отслеживаю вес.</p>
+        <p class="hint center">Подключение по коду кабинета своего врача.</p>
+        <div class="divider mt16"></div>
+        <p class="hint center">© 2026 «Рацион». Все права защищены.<br><a href="#" id="b_admin" style="color:var(--muted);font-size:12px">Техподдержка</a></p>
       </div>
     </div>`;
   $("#b_doc",a).onclick = ()=>navigate("login_doctor");
   $("#b_cli",a).onclick = ()=>navigate("login_client");
+  $("#b_admin",a).onclick = (e)=>{ e.preventDefault(); navigate("admin") };
 }
 
-/* ---------- Форма входа врача ---------- */
+/* ---------- Вход врача по коду кабинета (саморегистрации нет) ---------- */
 function renderLoginDoctor(a){
   a.innerHTML = `
     <div class="screen center-screen" style="justify-content:flex-start;padding-top:max(40px,env(safe-area-inset-top))">
       <button class="btn btn-ghost btn-sm" style="position:absolute;top:14px;left:14px;width:auto" onclick="navigate('login')">← Назад</button>
       <div class="logo-big" style="margin-top:30px">Р</div>
-      <h1 style="font-size:20px;text-align:center">Профиль врача</h1>
-      <p class="muted" style="text-align:center;margin-bottom:24px">Заполните карточку — её увидят клиенты</p>
+      <h1 style="font-size:20px;text-align:center">Кабинет врача</h1>
+      <p class="muted" style="text-align:center;margin-bottom:24px">Введите код кабинета — его выдаёт техподдержка при подключении</p>
       <div style="width:100%;max-width:340px">
-        <div class="field"><label>Ваше имя</label><input id="d_name" placeholder="Напр. Анна Петровна"></div>
-        <div class="field"><label>Специализация</label><input id="d_spec" placeholder="Нутрициолог, диетолог"></div>
-        <div class="field"><label>Короткое описание (для клиентов)</label><textarea id="d_bio" placeholder="Помогаю выстроить здоровое питание без стресса..."></textarea></div>
-        <button class="btn btn-primary" id="b_save">Сохранить и войти</button>
+        <div class="field"><label>Код кабинета</label><input id="d_code" placeholder="RD-XXXXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px;font-family:monospace;font-size:16px;text-align:center"></div>
+        <button class="btn btn-primary" id="b_save">Войти в кабинет</button>
+        <p class="hint center mt8">Нет кода? Запросите подключение у вашей техподдержки.</p>
       </div>
     </div>`;
-  $("#b_save",a).onclick = async ()=>{
-    const name = $("#d_name",a).value.trim();
-    if(!name){ toast("Введите имя"); return; }
-    const doctor = {id:"doctor", role:"doctor", name, spec:$("#d_spec",a).value.trim(), bio:$("#d_bio",a).value.trim(), createdAt:Date.now()};
+  $("#d_code",a).focus();
+  $("#b_save",a).onclick = loginDoctorByCode;
+  $("#d_code",a).onkeydown = e=>{ if(e.key==="Enter") loginDoctorByCode() };
+  async function loginDoctorByCode(){
+    const code = $("#d_code",a).value.trim().toUpperCase();
+    if(!code){ toast("Введите код кабинета"); return }
+    if(!await ensureSupabase()){ toast("Для входа нужен интернет"); return }
+    const rec = await sbFetch("doctor:"+code);
+    if(!rec || !rec.active){ toast("Кабинет не найден или доступ приостановлен"); return }
+    const doctor = {id:"doctor", role:"doctor", name:rec.name, spec:rec.spec||"", bio:rec.bio||"", code:rec.code||code};
     await Store.setDoctor(doctor);
     await Session.set({role:"doctor"});
     state.user = doctor;
@@ -840,45 +1355,92 @@ function renderLoginClient(a){
     <div class="screen center-screen" style="justify-content:flex-start;padding-top:max(40px,env(safe-area-inset-top))">
       <button class="btn btn-ghost btn-sm" style="position:absolute;top:14px;left:14px;width:auto" onclick="navigate('login')">← Назад</button>
       <div class="logo-big" style="margin-top:30px">Р</div>
-      <h1 style="font-size:20px;text-align:center">Анкета клиента</h1>
-      <p class="muted" style="text-align:center;margin-bottom:24px">По этим данным рассчитаем норму калорий и БЖУ</p>
+      <h1 style="font-size:20px;text-align:center">Подключение к кабинету</h1>
+      <p class="muted" style="text-align:center;margin-bottom:24px">Введите код кабинета врача — и заполните анкету</p>
       <div style="width:100%;max-width:340px">
+        <div id="recent_logins" class="card" style="display:none"></div>
+        <div class="field"><label>Код кабинета врача</label><input id="c_doc" placeholder="RD-XXXXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:2px;font-family:monospace;font-size:16px;text-align:center"></div>
         <div class="field"><label>Имя</label><input id="c_name" placeholder="Как к вам обращаться"></div>
+        <div class="field"><label>Пол</label><div class="sexseg" id="c_sexseg"><button type="button" data-sex="f" class="active">♀ Женский</button><button type="button" data-sex="m">♂ Мужской</button></div></div>
         <div class="field-row">
-          <div class="field"><label>Пол</label><select id="c_sex"><option value="f">Женский</option><option value="m">Мужской</option></select></div>
           <div class="field"><label>Возраст</label><input id="c_age" type="number" inputmode="numeric" placeholder="35"></div>
-        </div>
-        <div class="field-row">
           <div class="field"><label>Рост, см</label><input id="c_height" type="number" inputmode="numeric" placeholder="170"></div>
-          <div class="field"><label>Вес, кг</label><input id="c_weight" type="number" inputmode="decimal" placeholder="68"></div>
         </div>
+        <div class="field"><label>Вес, кг</label><input id="c_weight" type="number" inputmode="decimal" placeholder="68"></div>
+        <div class="field"><label>Желаемый вес, кг (необязательно)</label><input id="c_target" type="number" inputmode="decimal" step="0.1" placeholder="напр. 68"></div>
         <div class="field"><label>Активность</label><select id="c_act">${ACTIVITY.map((x,i)=>`<option value="${x.v}" ${i===0?"":""}>${x.t}</option>`).join("")}</select></div>
         <div class="field"><label>Цель</label><select id="c_goal">${GOALS.map(g=>`<option value="${g.v}">${g.t}</option>`).join("")}</select></div>
         <div class="field"><label>Аллергии / ограничения (необязательно)</label><input id="c_alerg" placeholder="Напр. лактоза, орехи"></div>
         <button class="btn btn-primary" id="b_save">Рассчитать норму и войти</button>
       </div>
     </div>`;
+  // пол: сегментные кнопки
+  let sex = "f";
+  $$("#c_sexseg button",a).forEach(b=>b.onclick = ()=>{ sex=b.dataset.sex; $$("#c_sexseg button",a).forEach(x=>x.classList.remove("active")); b.classList.add("active") });
+  // приглашение по ссылке: #invite=RD-XXXXXX предзаполняет код кабинета
+  const inv = (location.hash.match(/invite=([A-Za-z0-9\-]+)/)||[])[1];
+  if(inv) $("#c_doc",a).value = inv.toUpperCase();
+  // недавние входы на этом устройстве: вернуться в кабинет без повторной анкеты
+  (async()=>{
+    const logins = (await idbGet("logins_client"))||[];
+    for(const l of logins){
+      const c = await Store.getClient(l.cid);
+      if(!c) continue;
+      const box = document.getElementById("recent_logins");
+      if(!box) break;
+      box.style.display = "";
+      box.insertAdjacentHTML("beforeend", `<button class="btn btn-outline btn-sm" style="width:100%;margin-top:6px" data-rel="${c.id}">↩ ${esc(c.name)} — вернуться в кабинет</button>`);
+    }
+    const box = document.getElementById("recent_logins");
+    if(box && box.style.display===""){
+      box.insertAdjacentHTML("afterbegin", `<div class="small muted">Вы заходили с этого устройства:</div>`);
+      box.querySelectorAll("[data-rel]").forEach(b=>b.onclick = async ()=>{
+        const c = await Store.getClient(b.dataset.rel);
+        state.user = c;
+        await Session.set({role:"client", cid:c.id});
+        navigate("client_home");
+      });
+    }
+  })();
   $("#b_save",a).onclick = async ()=>{
+    const code = $("#c_doc",a).value.trim().toUpperCase();
     const name = $("#c_name",a).value.trim();
     const age = +$("#c_age",a).value;
     const height = +$("#c_height",a).value;
     const weight = +$("#c_weight",a).value;
+    if(!code){ toast("Введите код кабинета врача"); return }
     if(!name){ toast("Введите имя"); return; }
-    if(!age||!height||!weight){ toast("Заполните рост, вес, возраст"); return; }
-    const sex = $("#c_sex",a).value;
+    if(!age||!height||!weight){ toast("Заполните возраст, рост и вес"); return; }
+    if(!await ensureSupabase()){ toast("Для подключения нужен интернет"); return }
+    // код кабинета (RD-…) или одноразовый код приглашения врача (INV-…)
+    let doc = await sbFetch("doctor:"+code), usedInvite = null;
+    if(!doc){
+      const inv = await sbFetch("invite:"+code);
+      if(inv && inv.doctorCode){
+        if(inv.used){ toast("Код уже использован — запросите новый у врача"); return }
+        doc = await sbFetch("doctor:"+inv.doctorCode);
+        usedInvite = {key:"invite:"+code, rec:inv};
+      }
+    }
+    if(!doc||!doc.active){ toast("Кабинет не найден или доступ приостановлен"); return }
+    // лимит клиентов по тарифу кабинета
+    const cur = (await sbFetch("clients:"+(doc.code||code)))||[];
+    if(Array.isArray(cur) && cur.length>=planMax(doc.plan)){
+      toast(`Кабинет заполнен: лимит ${planMax(doc.plan)} клиентов (тариф «${planLabel(doc.plan)}»). Врач может расширить тариф у техподдержки`); return
+    }
     const activity = +$("#c_act",a).value;
     const goal = $("#c_goal",a).value;
     const alerg = $("#c_alerg",a).value.trim();
+    const targetWeight = +$("#c_target",a).value || null;
     const id = uid();
     const norms = calcNorms({sex,age,weight,height,activity,goal});
     const client = {id, role:"client", name, sex, age, height, weight, activity, goal, alerg,
-                    norms, createdAt:Date.now(), doctorId:"doctor"};
+                    targetWeight, norms, createdAt:Date.now(), doctorCode: doc.code||code};
     await Store.setClient(client);
-    // отправляем профиль клиента в облако, чтобы врач его увидел (см. sbSyncClient)
+    // отправляем профиль клиента в облако + добавляем в список кабинета врача
     await sbSyncClient(client);
-    // если врач уже создал этот id в списке клиентов — не дублируем
-    const ids = await Store.getClientIds();
-    if(!ids.includes(id)){ ids.push(id); await Store.setClientIds(ids) }
+    // одноразовый код «сгорел» — им больше не подключиться
+    if(usedInvite){ usedInvite.rec.used=true; await sbUpsert(usedInvite.key, usedInvite.rec) }
     // стартовая запись веса
     const w = await Store.getWeight(id);
     if(!w.length){ await Store.setWeight(id, [{date:todayStr(), weight}]); if(await ensureSupabase()) sbUpsert("weight:"+id, [{date:todayStr(), weight}]) }
@@ -891,34 +1453,225 @@ function renderLoginClient(a){
 /* ============================================================
    КАБИНЕТ ВРАЧА
    ============================================================ */
+/* ---------- Панель техподдержки (админ): кабинеты врачей и клиенты ---------- */
+function renderAdmin(a){
+  if(state.admin!==true){
+    a.innerHTML = `<div class="center-screen">
+      <div class="logo-big" style="background:#374151">⚙</div>
+      <h1 style="font-size:20px">Техподдержка</h1>
+      <p class="muted" style="margin-bottom:20px">Панель управления врачами и клиентами</p>
+      <div style="width:100%;max-width:340px">
+        <div class="field"><label>Код техподдержки</label><input id="a_code" type="password" autocomplete="off" style="text-align:center;letter-spacing:2px"></div>
+        <button class="btn btn-primary" id="b_in">Войти</button>
+        <button class="btn btn-ghost mt8" onclick="navigate('login')">← На главную</button>
+      </div>
+    </div>`;
+    $("#b_in",a).onclick = ()=>{
+      if($("#a_code",a).value===ADMIN_CODE){ state.admin=true; render() }
+      else toast("Неверный код техподдержки");
+    };
+    $("#a_code",a).onkeydown = e=>{ if(e.key==="Enter") $("#b_in",a).click() };
+    return;
+  }
+  a.innerHTML = `
+    <div class="topbar" style="background:#111827;color:#fff">
+      <button class="btn-icon btn-outline" onclick="state.admin=false;navigate('login')">✕</button>
+      <h1>Техподдержка</h1>
+    </div>
+    <div class="screen">
+      <div class="card" style="border-left:4px solid var(--primary)">
+        <div class="section-title" style="margin-top:0">Создать кабинет врача</div>
+        <div class="field"><label>Имя врача</label><input id="ad_name" placeholder="Напр. Анна Петровна"></div>
+        <div class="field"><label>Специализация</label><input id="ad_spec" placeholder="Нутрициолог"></div>
+        <div class="field"><label>Тариф (лимит клиентов)</label><select id="ad_plan"><option value="demo">Демо — до 2 клиентов</option><option value="std">Стандарт — до 20 клиентов</option><option value="pro">Про — до 100 клиентов</option></select></div>
+        <button class="btn btn-primary btn-sm" id="ad_create">Создать кабинет и выдать код</button>
+        <div id="ad_new" style="display:none;margin-top:10px" class="card"></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-top:0">Как подключить врача (ваша инструкция)</div>
+        <p class="small muted mb8"><b>1.</b> Создайте кабинет выше — приложение выдаст код вида RD-XXXXXX.<br>
+        <b>2.</b> Отправьте врачу код и ссылку на приложение (кнопка «Инструкция врачу» после создания — готовое сообщение).<br>
+        <b>3.</b> Врач открывает приложение → «Я врач» → вводит код → кабинет готов.<br>
+        <b>4.</b> В кабинете врач жмёт «+»: там QR и одноразовые коды для его клиентов — они подключаются сами.<br>
+        <b>5.</b> Помощь клиенту/врачу: здесь же блокировка кабинета, смена тарифа, удаление клиентов.</p>
+      </div>
+      <div class="section-title">Кабинеты врачей</div>
+      <div id="ad_docs"><p class="small muted">Загрузка…</p></div>
+      <div class="section-title">Клиенты в системе</div>
+      <div id="ad_clients"><p class="small muted">Загрузка…</p></div>
+    </div>`;
+  $("#ad_create",a).onclick = async ()=>{
+    const name = $("#ad_name",a).value.trim();
+    if(!name){ toast("Введите имя врача"); return }
+    const code = genCabCode();
+    const plan = $("#ad_plan",a).value;
+    const rec = {name, spec:$("#ad_spec",a).value.trim(), code, plan, active:true, createdAt:Date.now()};
+    await sbUpsert("doctor:"+code, rec);
+    const msg = `Добрый день, ${name}! Доступ к приложению «Рацион» готов.\n\nКод кабинета: ${code}\nСсылка на приложение: ${location.origin}${location.pathname}\n\nКак начать:\n1) Откройте ссылку → «Я врач» → введите код кабинета.\n2) Кнопка «+» — QR и одноразовые коды для ваших клиентов: они подключаются сами.\n3) Настройки → брендинг кабинета: цвет и лого для ваших клиентов.\nТариф: ${planLabel(plan)} (до ${planMax(plan)} клиентов).\n\nТехподдержка: ${APP_OWNER}`;
+    const box = $("#ad_new",a);
+    box.style.display = "";
+    box.innerHTML = `<p class="small mb8">Кабинет создан (${planLabel(plan)}). Сообщите врачу код входа:</p>
+      <div style="font-size:22px;font-weight:700;letter-spacing:3px;font-family:monospace;color:var(--primary-dark)">${code}</div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" id="ad_copy">📋 Код</button>
+        <button class="btn btn-outline btn-sm" id="ad_msg">📋 Инструкция врачу (сообщение)</button>
+      </div>`;
+    $("#ad_copy",box).onclick = ()=>{ navigator.clipboard.writeText(code).then(()=>toast("Код скопирован")).catch(()=>toast("Скопируйте вручную")) };
+    $("#ad_msg",box).onclick = ()=>{ navigator.clipboard.writeText(msg).then(()=>toast("Сообщение для врача скопировано")).catch(()=>toast("Скопируйте вручную")) };
+    $("#ad_name",a).value=""; $("#ad_spec",a).value="";
+    drawDocs();
+  };
+  async function drawDocs(){
+    const docs = await sbFetchAll("doctor:");
+    const box = $("#ad_docs",a);
+    if(!ensureSupabase() || !Object.keys(docs).length){ box.innerHTML = `<div class="card"><p class="small muted">Пока нет кабинетов${await ensureSupabase()?"":" (нет сети)"}</p></div>`; }
+    else {
+      const keys = Object.keys(docs).sort();
+      // клиенты по каждому кабинету — для счётчиков тарифа
+      for(const k of keys){
+        const cl = await sbFetch("clients:"+(docs[k].code||k.slice(7)));
+        docs[k]._count = Array.isArray(cl)?cl.length:0;
+      }
+      box.innerHTML = keys.map(k=>{
+        const d = docs[k];
+        return `<div class="list-item" style="cursor:default">
+          <div class="li-body">
+            <div class="li-title">${esc(d.name)} ${d.active?`<span class="badge badge-ok">активен</span>`:`<span class="badge badge-warn">заблокирован</span>`}</div>
+            <div class="li-sub">${esc(d.spec||"")} · кабинет <b style="font-family:monospace">${esc(d.code||k.slice(7))}</b> · <b>${d._count}/${planMax(d.plan)}</b> клиентов · тариф «${planLabel(d.plan)}»</div>
+          </div>
+          <div class="li-meta" style="display:flex;gap:6px">
+            <button class="btn-icon btn-outline" data-doc-plan="${esc(k)}" title="Сменить тариф (Демо→Стандарт→Про)">💳</button>
+            <button class="btn-icon btn-outline" data-doc-toggle="${esc(k)}" title="${d.active?"Заблокировать":"Разблокировать"}">${d.active?"🚫":"✅"}</button>
+          </div>
+        </div>`;
+      }).join("");
+      box.onclick = async (e)=>{
+        const t = e.target.closest("[data-doc-toggle]");
+        const p = e.target.closest("[data-doc-plan]");
+        if(!t && !p) return;
+        const key = (t||p).dataset.docToggle || (p&&p.dataset.docPlan);
+        const rec = docs[key];
+        if(p){
+          const order = ["demo","std","pro"];
+          rec.plan = order[(order.indexOf(rec.plan||"demo")+1)%3];
+          await sbUpsert(key, rec);
+          toast(`Тариф: ${planLabel(rec.plan)} (до ${planMax(rec.plan)} клиентов)`);
+        } else {
+          rec.active = !rec.active;
+          await sbUpsert(key, rec);
+          toast(rec.active?"Доступ открыт":"Доступ приостановлен");
+        }
+        drawDocs();
+      };
+    }
+    drawClients();
+  }
+  async function drawClients(){
+    const box = $("#ad_clients",a);
+    const users = await sbFetchAll("user:");
+    const clients = Object.entries(users).filter(([k,v])=>v && v.role==="client");
+    if(!clients.length){ box.innerHTML = `<div class="card"><p class="small muted">Пока нет клиентов</p></div>`; return }
+    box.innerHTML = clients.sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0)).map(([k,c])=>{
+      const dt = c.createdAt? new Date(c.createdAt).toLocaleDateString("ru-RU") : "";
+      return `<div class="list-item" style="cursor:default">
+        <div class="li-body">
+          <div class="li-title">${esc(c.name)}${c.draft?` <span class="badge">черновик</span>`:""}</div>
+          <div class="li-sub">подключён ${dt}${c.doctorCode?` · кабинет <b style="font-family:monospace">${esc(c.doctorCode)}</b>`:" · <i>без кабинета (старая версия)</i>"}</div>
+        </div>
+        <div class="li-meta"><button class="btn-icon btn-outline" data-cli-del="${esc(k)}" title="Удалить клиента и его данные">🗑</button></div>
+      </div>`;
+    }).join("");
+    box.onclick = async (e)=>{
+      const btn = e.target.closest("[data-cli-del]");
+      if(!btn) return;
+      if(!confirm("Удалить клиента и все его данные (дневник, чат, меню)? Отменить нельзя.")) return;
+      const cid = btn.dataset.cliDel.slice("user:".length);
+      const rec = await sbFetch("user:"+cid);
+      const key = "clients:"+(rec&&rec.doctorCode||"");
+      const ids = (await sbFetch(key))||[];
+      if(Array.isArray(ids) && ids.includes(cid)){ const rest = ids.filter(x=>x!==cid); await sbUpsert(key, rest); await idbSet(key, rest) }
+      await sbDeleteKey("user:"+cid);
+      for(const p of ["messages:","info:","notes:","weight:","habits:","menu:","menu:meta:","custom:","shopping:","survey:","meas:"]) await sbDeleteKey(p+cid);
+      const diaries = await sbFetchAll("diary:"+cid+":");
+      for(const k in diaries) await sbDeleteKey(k);
+      toast("Клиент удалён");
+      drawClients();
+    };
+  }
+  drawDocs();
+}
+
 async function renderDoctorHome(a){
   const doctor = await Store.getDoctor();
   state.user = doctor;
-  const ids = await Store.getClientIds();
+  const cabKey = "clients:"+(doctor.code||"");
+  let ids = (await idbGet(cabKey))||[];
+  // МИГРАЦИЯ со старого общего списка "clients" (до модели кабинетов)
+  if(!ids.length && doctor.code){
+    const oldIds = (await idbGet("clients"))||[];
+    if(oldIds.length){ ids = oldIds; await idbSet(cabKey, ids); await idbSet("clients", []) }
+  }
   const clients = [];
   for(const id of ids){ const c = await Store.getClient(id); if(c && c.role==="client") clients.push(c) }
-  // Синхронизация с облаком: подтянуть клиентов оттуда
   if(await ensureSupabase()){
-    const remote = await sbFetchAll("user:");
-    for(const k in remote){
-      const c = remote[k];
-      if(c && c.role==="client" && !clients.find(x=>x.id===c.id)){
-        clients.push(c); await Store.setClient(c);
-        const _ids = await Store.getClientIds();
-        if(!_ids.includes(c.id)){ _ids.push(c.id); await Store.setClientIds(_ids) }
+    // доступ врача мог быть отозван техподдержкой — проверяем при каждом входе в список
+    const rec = doctor.code ? await sbFetch("doctor:"+doctor.code) : null;
+    if(doctor.code && (!rec || !rec.active)){
+      await Store.setDoctor(null); await Session.set(null);
+      a.innerHTML = `<div class="center-screen">
+        <div class="logo-big">Р</div>
+        <h1 style="font-size:20px">Доступ приостановлен</h1>
+        <p class="muted" style="max-width:300px;text-align:center">Кабинет ${esc(doctor.code)} отключён техподдержкой. Данные клиентов сохранены. Для восстановления доступа свяжитесь с поддержкой.</p>
+        <button class="btn btn-primary mt8" onclick="navigate('login_doctor')">Войти другим кодом</button>
+      </div>`;
+      return;
+    }
+    // МИГРАЦИЯ со старого облачного списка "clients" (врач заходит с нового устройства).
+    // ВАЖНО: только если у кабинета ещё НЕТ своего облачного списка — иначе
+    // миграция затирала бы список с только что подключившимися клиентами.
+    if(!ids.length){
+      const remoteOwn = await sbFetch(cabKey);
+      if(!Array.isArray(remoteOwn) || !remoteOwn.length){
+        const cloudOld = await sbFetch("clients");
+        if(Array.isArray(cloudOld) && cloudOld.length){
+          ids = cloudOld;
+          await idbSet(cabKey, ids);
+          await sbUpsert(cabKey, ids);
+          await idbSet("clients", []);
+        }
       }
     }
-    // список ids клиентов, записанный клиентским приложением (ключ "clients")
-    const remoteIds = await sbFetch("clients");
+    // актуальные записи профиля врача (имя/специализация правятся техподдержкой)
+    if(rec){
+      doctor.name=rec.name; doctor.spec=rec.spec||""; doctor.bio=rec.bio||""; doctor.plan=rec.plan||"demo";
+      await Store.setDoctor(doctor); state.user=doctor;
+      // брендинг кабинета действует и в части врача (демо клиенту на одном экране)
+      applyBrand(rec.brand||null);
+    }
+    // список клиентов кабинета из облака (клиент сам добавляет свой id при подключении)
+    const remoteIds = await sbFetch(cabKey);
     if(Array.isArray(remoteIds)){
-      for(const id of remoteIds){
+      const merged = [...new Set([...ids, ...remoteIds])];
+      if(merged.length!==ids.length){ await idbSet(cabKey, merged); await sbUpsert(cabKey, merged) }
+      for(const id of merged){
         if(clients.find(x=>x.id===id)) continue;
         let c = await Store.getClient(id);
-        if(!c){ c = await sbFetch("user:"+id) }
-        if(c && c.role==="client"){ clients.push(c); await Store.setClient(c) }
+        if(!c){ c = await sbFetch("user:"+id); if(c) await Store.setClient(c) }
+        if(c && c.role==="client") clients.push(c);
       }
-      await Store.setClientIds([...new Set([...ids, ...remoteIds])]);
+      ids = merged;
     }
+  }
+  // скрытые врачом клиенты не показываем (данные остаются в облаке)
+  const hiddenIds = (await idbGet("hidden_clients"))||[];
+  for(let i=clients.length-1;i>=0;i--){ if(hiddenIds.includes(clients[i].id)) clients.splice(i,1) }
+  // непрочитанные сообщения клиентов: из облака (источник истины), офлайн — из локальных
+  const unreadBy = {};
+  if(await ensureSupabase()){
+    const all = await sbFetchAll("messages:");
+    for(const k in all){ if(Array.isArray(all[k])) unreadBy[k.slice("messages:".length)] = all[k].filter(m=>m.from==="client"&&!m.read).length }
+  } else {
+    for(const c of clients){ const arr=await Store.getMessages(c.id); unreadBy[c.id]=arr.filter(m=>m.from==="client"&&!m.read).length }
   }
   a.innerHTML = `
     <div class="topbar">
@@ -933,20 +1686,22 @@ async function renderDoctorHome(a){
           <div style="font-weight:600">${esc(doctor.name)}</div>
           <div class="small muted">${esc(doctor.spec||"Врач-нутрициолог")}</div>
         </div>
-        <span class="badge badge-info">${clients.length}/20</span>
+        <span class="badge badge-info" title="Тариф кабинета">${clients.length}/${planMax(doctor.plan)} ${planLabel(doctor.plan)}</span>
       </div>
       <div class="section-title">Активные клиенты</div>
       ${clients.length===0?`<div class="empty"><span class="ico">👥</span>Пока нет клиентов.<br>Нажмите «+» чтобы пригласить первого.</div>`:
-        clients.map(c=>clientListItem(c)).join("")}
+        clients.map(c=>clientListItem(c, unreadBy[c.id]||0)).join("")}
     </div>
     ${doctorFab()}
     ${doctorBottomNav("clients")}
   `;
   $$(".list-item",a).forEach(el=>{ el.onclick = ()=>navigate("doctor_client",{cid:el.dataset.cid}) });
   $("#fab_invite",a).onclick = ()=>openInviteModal();
+  // слежение за новыми сообщениями клиентов: звук + системное уведомление + счётчик в заголовке
+  startDoctorAlerts(clients);
 }
 
-function clientListItem(c){
+function clientListItem(c, unread){
   const age = c.age?`, ${c.age} лет`:"";
   return `<div class="list-item" data-cid="${c.id}">
     <div class="avatar">${initials(c.name)}</div>
@@ -954,20 +1709,39 @@ function clientListItem(c){
       <div class="li-title">${esc(c.name)}</div>
       <div class="li-sub">${esc(GOALS.find(g=>g.v===c.goal)?.t||"Поддержание")}${age}</div>
     </div>
-    <div class="li-meta">${c.norms?c.norms.kcal+" ккал":""}</div>
+    <div class="li-meta">${unread?`<span class="unread-badge">${unread}</span>`:c.norms?c.norms.kcal+" ккал":""}</div>
   </div>`;
 }
 
-function openInviteModal(){
+async function openInviteModal(){
+  const doctor = await Store.getDoctor();
+  const code = doctor?doctor.code:"";
+  const link = `${location.origin}${location.pathname}#invite=${code}`;
   const m = document.createElement("div"); m.className="modal-backdrop";
   m.innerHTML = `<div class="modal" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
     <h2>Пригласить клиента</h2>
-    <p class="muted small" style="margin-top:-8px">Отправьте клиенту ссылку или код — он откроет приложение и заполнит анкету сам.</p>
-    <div class="card" style="background:var(--primary-lighter);border:1px dashed var(--primary)">
-      <div class="small muted" style="margin-bottom:6px">Ссылка-приглашение:</div>
-      <div style="font-size:13px;word-break:break-all;font-family:monospace" id="inv_link">${location.origin}${location.pathname}#invite=${uid().slice(0,8)}</div>
-      <button class="btn btn-ghost btn-sm mt8" id="b_copy">📋 Скопировать</button>
+    <p class="muted small" style="margin-top:-8px">Клиент наводит камеру на QR → открывается приложение → «Я клиент» → анкета заполнена и вы уже видите клиента у себя.</p>
+    <div class="card" style="background:var(--primary-lighter);border:1px dashed var(--primary);text-align:center">
+      <img src="${qrImg(link,300)}" alt="QR-код приглашения" style="width:210px;height:210px;max-width:100%;border-radius:8px;background:#fff" id="inv_qr">
+      <div class="small muted" style="margin-top:8px">Покажите QR с экрана или распечатайте. Код кабинета внутри ссылки:</div>
+      <div style="font-size:20px;font-weight:700;letter-spacing:3px;font-family:monospace;color:var(--primary-dark)">${esc(code)}</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" id="b_copy">📋 Ссылка</button>
+        <button class="btn btn-outline btn-sm" id="b_qr">⬇ Скачать QR</button>
+        <button class="btn btn-outline btn-sm" id="b_print">🖨 QR на печать</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <p class="small muted"><b>Одноразовый код</b> — надёжнее для переписки: сработает только у первого клиента, затем погаснет.</p>
+    <button class="btn btn-outline" id="b_once">🔑 Создать одноразовый код</button>
+    <div id="once_box" style="display:none;margin-top:10px" class="card">
+      <div class="small muted mb8">Код действителен для одного подключения:</div>
+      <div style="font-size:20px;font-weight:700;letter-spacing:3px;font-family:monospace;color:var(--primary-dark)" id="once_code"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" id="b_once_copy">📋 Копировать код</button>
+        <button class="btn btn-outline btn-sm" id="b_once_qr">⬇ QR этого кода</button>
+      </div>
     </div>
     <div class="divider"></div>
     <p class="small muted">Или создайте карточку клиента вручную — он дополнит анкету позже:</p>
@@ -977,18 +1751,58 @@ function openInviteModal(){
   m.onclick = ()=>m.remove();
   document.body.appendChild(m);
   $("#b_copy",m).onclick = async ()=>{
-    try{ await navigator.clipboard.writeText($("#inv_link",m).textContent); toast("Ссылка скопирована") }catch{ toast("Скопируйте вручную") }
+    try{ await navigator.clipboard.writeText(link); toast("Ссылка скопирована") }catch{ toast("Скопируйте вручную") }
+  };
+  $("#b_qr",m).onclick = ()=>downloadQr(link, "ration-invite-"+code+".png");
+  $("#b_print",m).onclick = ()=>{
+    const w = window.open("", "_blank");
+    if(!w){ toast("Разрешите всплывающие окна"); return }
+    w.document.write(`<html><head><title>QR-приглашение ${code}</title></head><body style="text-align:center;font-family:Arial">
+      <h2>Подключение к кабинету «Рацион»</h2>
+      <p>Наведите камеру телефона на QR — приложение откроется, введите имя и заполните короткую анкету.</p>
+      <p style="font-size:22px;font-weight:700;letter-spacing:4px">${code}</p>
+      <img src="${qrImg(link,500)}" width="380" height="380">
+      <p style="font-size:11px;color:#888">«Рацион» © 2026 ${APP_OWNER}</p>
+      <script>setTimeout(()=>window.print(),600)<\/script>
+    </body></html>`);
+    w.document.close();
+  };
+  $("#b_once",m).onclick = async ()=>{
+    const oc = genCabCode().replace("RD-","INV-");
+    await sbUpsert("invite:"+oc, {code:oc, doctorCode:code, used:false, createdAt:Date.now()});
+    $("#once_code",m).textContent = oc;
+    $("#once_box",m).style.display = "";
+    $("#b_once",m).style.display = "none";
+  };
+  $("#b_once_copy",m).onclick = async ()=>{
+    try{ await navigator.clipboard.writeText($("#once_code",m).textContent); toast("Код скопирован") }catch{ toast("Скопируйте вручную") }
+  };
+  $("#b_once_qr",m).onclick = ()=>{
+    const oc = $("#once_code",m).textContent;
+    downloadQr(`${location.origin}${location.pathname}#invite=${oc}`, "ration-invite-"+oc+".png");
   };
   $("#b_manual",m).onclick = async ()=>{ m.remove(); await createManualClient() };
   $("#b_close",m).onclick = ()=>m.remove();
 }
 
 async function createManualClient(){
+  const doctor = await Store.getDoctor();
+  // лимит клиентов по тарифу кабинета (считаем облако как источник истины)
+  const key0 = "clients:"+(doctor?doctor.code:"");
+  const remote0 = (await ensureSupabase())? await sbFetch(key0) : null;
+  const total0 = Math.max(((await idbGet(key0))||[]).length, Array.isArray(remote0)?remote0.length:0);
+  if(total0>=planMax(doctor&&doctor.plan)){
+    toast(`Лимит кабинета — ${planMax(doctor&&doctor.plan)} клиентов (тариф «${planLabel(doctor&&doctor.plan)}»). Расширение — у техподдержки`);
+    return;
+  }
   const id = uid();
   const name = "Новый клиент";
-  const client = {id, role:"client", name, sex:"f", age:null, height:null, weight:null, activity:1.2, goal:"keep", alerg:"", norms:null, createdAt:Date.now(), doctorId:"doctor", draft:true};
+  const client = {id, role:"client", name, sex:"f", age:null, height:null, weight:null, activity:1.2, goal:"keep", alerg:"", norms:null, createdAt:Date.now(), doctorCode: doctor?doctor.code:"", draft:true};
   await Store.setClient(client);
-  const ids = await Store.getClientIds(); ids.push(id); await Store.setClientIds(ids);
+  // черновик добавляем в список СВОЕГО кабинета (clients:<код>) и в облако
+  const key = "clients:"+(doctor?doctor.code:"");
+  const ids = (await idbGet(key))||[];
+  if(!ids.includes(id)){ ids.push(id); await idbSet(key, ids); if(await ensureSupabase()) sbUpsert(key, ids) }
   if(await ensureSupabase()){ await sbUpsert("user:"+id, client) }
   navigate("doctor_client",{cid:id});
 }
@@ -1020,6 +1834,14 @@ async function renderDoctorClient(a){
   }
   const notes = await Store.getNotes(cid);
   const w = await Store.getWeight(cid);
+  const meas = await Store.getMeas(cid);
+  const survey = await Store.getSurvey(cid);
+  const habitLog = await Store.getHabitLog(cid);
+  let water = await Store.getWater(cid, date);
+  if(await ensureSupabase()){
+    const rw = await sbFetch("water:"+cid+":"+date);
+    if(rw!==undefined && rw!==null) water = rw;
+  }
   const lastWeight = w.length?w[w.length-1].weight:null;
   const todayKcal = diary.reduce((s,x)=>s+x.kcal,0);
 
@@ -1027,7 +1849,7 @@ async function renderDoctorClient(a){
     <div class="topbar">
       <button class="btn-icon btn-outline" onclick="navigate('doctor_home')">←</button>
       <h1>${esc(c.name)}</h1>
-      <button class="btn-icon btn-outline" onclick="navigate('settings')">⚙</button>
+      <button class="btn-icon btn-outline" onclick="navigate('client_settings',{cid:'${cid}'})" title="Настройки клиента">⚙</button>
     </div>
     <div class="screen">
       <div class="card">
@@ -1044,7 +1866,8 @@ async function renderDoctorClient(a){
       <div class="tabs">
         <button class="active" data-tab="overview" id="t_over">Обзор</button>
         <button data-tab="menu" id="t_menu">Меню</button>
-        <button data-tab="chat" id="t_chat">Чат</button>
+        <button data-tab="chat" id="t_chat">Чат${msgs.some(m=>m.from==="client"&&!m.read)?`<span class="tabdot"></span>`:""}</button>
+        <button data-tab="notes" id="t_notes">Заметки</button>
       </div>
       <div id="tab_body"></div>
     </div>`;
@@ -1053,24 +1876,37 @@ async function renderDoctorClient(a){
   async function drawTab(){
     const body = $("#tab_body",a);
     if(tab==="overview"){
-      body.innerHTML = await doctorOverview(c, date, diary, todayKcal, w, notes);
+      body.innerHTML = await doctorOverview(c, date, diary, todayKcal, w, notes, meas, water, survey, habitLog);
       bindOverview(c);
     } else if(tab==="menu"){
       body.innerHTML = "";
       navigate("doctor_menu",{cid});
     } else if(tab==="chat"){
+      // открыть чат = прочитать: помечаем сообщения клиента (клиент считает свои непрочитанными до отметки врача)
+      if(msgs.some(m=>m.from==="client"&&!m.read)){
+        msgs = msgs.map(m=>m.from==="client"&&!m.read?{...m,read:true}:m);
+        await Store.setMessages(cid,msgs);
+        if(await ensureSupabase()) await sbUpsert("messages:"+cid,msgs);
+        const dot=$("#t_chat .tabdot",a); if(dot) dot.remove();
+      }
       body.innerHTML = await doctorChat(c, msgs);
       bindChat(c, msgs, body);
+    } else if(tab==="notes"){
+      body.innerHTML = `<div class="card"><p class="small muted">Загрузка…</p></div>`;
+      body.innerHTML = await notesTabHtml(cid);
+      bindNotesTab(cid, body);
     }
   }
   $("#t_over",a).onclick = ()=>{ tab="overview"; $$(".tabs button",a).forEach(b=>b.classList.remove("active")); $("#t_over",a).classList.add("active"); drawTab() };
   $("#t_menu",a).onclick = ()=>{ tab="menu"; navigate("doctor_menu",{cid}) };
   $("#t_chat",a).onclick = ()=>{ tab="chat"; $$(".tabs button",a).forEach(b=>b.classList.remove("active")); $("#t_chat",a).classList.add("active"); drawTab() };
+  $("#t_notes",a).onclick = ()=>{ tab="notes"; $$(".tabs button",a).forEach(b=>b.classList.remove("active")); $("#t_notes",a).classList.add("active"); drawTab() };
   drawTab();
 }
 
-async function doctorOverview(c, date, diary, todayKcal, w, notes){
+async function doctorOverview(c, date, diary, todayKcal, w, notes, meas, water, survey, habitLog){
   const norms = c.norms||{kcal:0,protein:0,fat:0,carb:0};
+  const last = w.length?w[w.length-1].weight:null;
   const p = diary.reduce((s,x)=>s+x.p,0), f = diary.reduce((s,x)=>s+x.f,0), carb = diary.reduce((s,x)=>s+x.c,0);
   const meals = ["Завтрак","Обед","Перекус","Ужин"];
   let diaryHtml = "";
@@ -1081,6 +1917,41 @@ async function doctorOverview(c, date, diary, todayKcal, w, notes){
   }
   if(!diaryHtml) diaryHtml = `<div class="empty"><span class="ico">🍽</span>Клиент сегодня ничего не записал</div>`;
   const weightChart = w.length>1?makeWeightChart(w):"";
+  const measRows = (meas||[]).slice().reverse().slice(0,5).map(x=>`<div class="kv"><span class="k">${fmtDate(x.date)}</span><span class="v">${x.chest??"—"} / ${x.waist??"—"} / ${x.hip??"—"}</span></div>`).join("");
+  const waistArr = (meas||[]).filter(x=>x.waist).sort((a,b)=>a.date.localeCompare(b.date));
+  const waistDelta = waistArr.length>1 ? round1(waistArr[waistArr.length-1].waist - waistArr[0].waist) : null;
+  const h = c.health||{};
+  const hrows = [
+    ["Сон", h.sleep?h.sleep+" ч/сутки":""],
+    ["Стресс", h.stress||""],
+    ["Вода и кофе сейчас", [h.waterDay?h.waterDay+" ст.":"", h.coffee?h.coffee+" чаш.":""].filter(Boolean).join(" · ")],
+    ["Алкоголь", h.alcohol||""],
+    ["Курение", h.smoking||""],
+    ["Тренировки", h.train||""],
+    ...(c.sex==="f"&&h.cycle?[["Цикл / состояние",h.cycle]]:[]),
+    ["ЖКТ / пищеварение", h.gi||""],
+    ["Хронические", h.chronic||""],
+    ["Лекарства и БАДы", h.meds||""],
+    ["Срок цели", h.targetMonths?h.targetMonths+" мес":""],
+    ["Заметка клиента", h.note||""],
+  ].filter(r=>r[1]);
+  const surveySorted = [...(survey||[])].sort((a,b)=>a.week.localeCompare(b.week));
+  const lastS = surveySorted[surveySorted.length-1];
+  const surveyChart = makeSurveyChart(surveySorted);
+  const surveyHtml = lastS
+    ? `<div class="card"><div class="kv"><span class="k">Неделя с ${fmtDate(lastS.week)}</span><span class="v">заполнено ${fmtDate(lastS.date)}</span></div>
+      ${SURVEY_QS.map(q=>`<div class="kv"><span class="k">${q.t}</span><span class="v">${lastS[q.k]} / 5</span></div>`).join("")}
+      ${lastS.note?`<div class="small muted mt8">Комментарий: ${esc(lastS.note)}</div>`:""}
+    </div>${surveyChart}`
+    : `<div class="card"><div class="small muted">Опрос ещё не заполнялся. Клиент видит его на главном экране — «Самочувствие недели» (раз в неделю: энергия, голод, настроение, рацион по шкале 1–5).</div></div>`;
+  const streak = calcStreak(habitLog||{});
+  const hToday = (habitLog||{})[date]||{};
+  const habitDays = Object.keys(habitLog||{}).length;
+  const habitsHtml = `<div class="card">
+    <div class="kv"><span class="k">Серия «всё выполнено»</span><span class="v">${streak?`🔥 ${streak} дн. подряд`:"—"}</span></div>
+    <div class="kv"><span class="k">Дней с отметками всего</span><span class="v">${habitDays}</span></div>
+    <div class="kv"><span class="k">${fmtDate(date)}</span><span class="v">${HABITS.map(h=>`${h.s}: ${hToday[h.k]?"✓":"—"}`).join(" · ")}</span></div>
+  </div>`;
   return `
     <div class="card">
       <div class="kv"><span class="k">Цель</span><span class="v">${esc(GOALS.find(g=>g.v===c.goal)?.t||"—")}</span></div>
@@ -1088,6 +1959,7 @@ async function doctorOverview(c, date, diary, todayKcal, w, notes){
       <div class="kv"><span class="k">Белки / Жиры / Углеводы</span><span class="v">${norms.protein||"—"} / ${norms.fat||"—"} / ${norms.carb||"—"} г</span></div>
       <div class="kv"><span class="k">Активность</span><span class="v">${esc(ACTIVITY.find(x=>x.v===c.activity)?.t||"—")}</span></div>
       <div class="kv"><span class="k">Ограничения</span><span class="v">${esc(c.alerg||"—")}</span></div>
+      <div class="kv"><span class="k">Желаемый вес</span><span class="v">${c.targetWeight?c.targetWeight+" кг"+(last&&Math.abs(last-c.targetWeight)>0.05?` · сейчас ${last} кг`:""):"—"}</span></div>
     </div>
     <div class="section-title">Сегодня (${fmtDate(date)})</div>
     <div class="card">
@@ -1103,9 +1975,22 @@ async function doctorOverview(c, date, diary, todayKcal, w, notes){
         </div>
       </div>
     </div>
+    <div class="card mt8">
+      <div class="kv"><span class="k">Вода, ${fmtDate(date)}</span><span class="v">${+water||0} / 8 стаканов</span></div>
+      <div class="bar p"><div style="width:${clamp((+water||0)/8*100,0,100)}%"></div></div>
+    </div>
     <div class="section-title">Дневник питания клиента</div>
     ${diaryHtml}
     ${weightChart?`<div class="section-title">Динамика веса</div>${weightChart}`:""}
+    ${measRows?`<div class="section-title">Замеры тела (грудь / талия / бёдра)</div><div class="card">${measRows}${waistDelta!==null?`<div class="small muted mt8">Талия с начала ведения: ${waistDelta>0?"+":""}${waistDelta} см</div>`:""}</div>`:""}
+    <div class="section-title">🩺 Анкета здоровья</div>
+    ${hrows.length?`<div class="card">${hrows.map(r=>`<div class="kv"><span class="k">${r[0]}</span><span class="v">${esc(r[1])}</span></div>`).join("")}</div>`:`<div class="card"><div class="small muted">Клиент ещё не заполнил расширенную анкету. Попросите его открыть «Профиль → 🩺 Анкета здоровья» — данные появятся здесь автоматически.</div></div>`}
+    <div class="section-title">Самочувствие (еженедельный опрос)</div>
+    ${surveyHtml}
+    <div class="section-title">Привычки и дисциплина</div>
+    ${habitsHtml}
+    <div class="section-title">📊 Отчёт за 7 дней</div>
+    <div class="card" id="wk_report"><p class="small muted">Считаем…</p></div>
     <div class="section-title">Приватные заметки</div>
     <div class="card"><textarea id="doc_notes" style="width:100%;min-height:120px;border:none;padding:0;resize:vertical;font-size:14px" placeholder="Заметки видны только вам...">${esc(notes)}</textarea></div>
   `;
@@ -1115,6 +2000,27 @@ function bindOverview(c){
   if(ta){
     let t; ta.oninput = ()=>{ clearTimeout(t); t=setTimeout(async ()=>{ await Store.setNotes(c.id, ta.value); if(await ensureSupabase()) sbUpsert("notes:"+c.id, ta.value) }, 600) };
   }
+  // недельный отчёт: считаем в фоне, кнопки «отправить клиенту» / «скопировать»
+  const wr = document.getElementById("wk_report");
+  if(wr) computeWeeklyReport(c).then(r=>{
+    wr.innerHTML = `
+      <div class="small" style="white-space:pre-line">${esc(r.text)}</div>
+      <div class="flex" style="gap:8px;margin-top:10px">
+        <button class="btn btn-outline btn-sm" id="wr_send" style="flex:1">📤 Отправить клиенту</button>
+        <button class="btn btn-ghost btn-sm" id="wr_copy" title="Скопировать">📋</button>
+      </div>`;
+    document.getElementById("wr_send").onclick = async ()=>{
+      const msgs = await Store.getMessages(c.id);
+      const m = {id:uid(), from:"doctor", text:r.text, time:Date.now()};
+      msgs.push(m); await Store.setMessages(c.id, msgs);
+      if(await ensureSupabase()) sbUpsert("messages:"+c.id, msgs);
+      toast("Отчёт отправлен клиенту в чат");
+    };
+    document.getElementById("wr_copy").onclick = ()=>{
+      if(navigator.clipboard) navigator.clipboard.writeText(r.text).then(()=>toast("Скопировано")).catch(()=>toast("Не удалось скопировать"));
+      else toast("Копирование недоступно");
+    };
+  }).catch(()=>{ wr.innerHTML = `<p class="small muted">Отчёт не удалось посчитать</p>` });
 }
 
 async function doctorChat(c, msgs){
@@ -1122,7 +2028,7 @@ async function doctorChat(c, msgs){
   for(const m of msgs){
     html += msgHtml(m, c);
   }
-  html += `</div><div class="chat-input"><textarea id="ci" placeholder="Сообщение клиенту..." rows="1"></textarea><button id="cp">📷</button><button id="cs">➤</button></div></div>`;
+  html += `</div><div class="chat-input"><textarea id="ci" placeholder="Сообщение клиенту..." rows="1"></textarea><button id="cp">📷</button><button id="cf" title="Документ">📎</button><button id="cs">➤</button></div></div>`;
   return html;
 }
 function msgHtml(m, c){
@@ -1130,7 +2036,7 @@ function msgHtml(m, c){
   const viewerIsDoctor = !!(state.user && state.user.role==="doctor");
   const mine = viewerIsDoctor ? (m.from==="doctor") : (m.from==="client");
   const time = new Date(m.time).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
-  return `<div class="msg ${mine?"me":"them"}">${m.photo?`<img src="${m.photo}">`:esc(m.text)}<span class="time">${time}</span></div>`;
+  return `<div class="msg ${mine?"me":"them"}">${m.photo?`<a href="${m.photo}" target="_blank" rel="noopener" style="display:block"><img src="${m.photo}" alt="фото"></a>`:m.file?`<a href="${m.file}" target="_blank" rel="noopener" download="${esc(m.fname||"файл")}" class="file-chip"><span class="fi-ic">${fileIcon(m.fname,m.ftype)}</span><span><span class="fi-name">${esc(m.fname||"файл")}</span><br><span class="fi-meta">${m.ftype?esc(m.ftype)+" · ":""}${fmtSize(m.fsize)} — открыть</span></span></a>`:esc(m.text)}<span class="time">${time}</span></div>`;
 }
 /* Realtime-подписка на обновления сообщений клиента.
    Возвращает функцию отписки. При изменении строки в таблице kv
@@ -1227,6 +2133,25 @@ function bindChat(c, msgs, body){
   cs.onclick = send;
   ci.onkeydown = e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send() } };
   ci.oninput = ()=>{ ci.style.height="auto"; ci.style.height=ci.scrollHeight+"px" };
+  // отправка файла-документа (pdf, docx, xlsx, аудио...) — врач и клиент видят вложение
+  const cf = $("#cf",body);
+  if(cf){
+    cf.onclick = ()=>{
+      const inp = document.createElement("input"); inp.type="file";
+      inp.onchange = async ()=>{
+        const f = inp.files[0]; if(!f) return;
+        toast("Загружаем файл...");
+        try{
+          const url = await uploadFileAny(f);
+          const m = {id:uid(), from:"doctor", file:url, fname:f.name, fsize:f.size, ftype:f.type||"", text:"", time:Date.now()};
+          msgs.push(m); await Store.setMessages(c.id, msgs);
+          if(await ensureSupabase()) sbUpsert("messages:"+c.id, msgs);
+          cm.insertAdjacentHTML("beforeend", msgHtml(m,c)); scroll();
+        }catch(e){ toast(e.message||"Не удалось отправить файл") }
+      };
+      inp.click();
+    };
+  }
   // отправка фото (в Storage, fallback на base64)
   const cp = $("#cp",body);
   if(cp){
@@ -1294,7 +2219,8 @@ async function renderDoctorMenu(a){
             ${it_note(its)}
           </div>`;
         }).join("")}
-        <button class="btn btn-primary mt8" id="b_save">Сохранить</button>`;
+        <button class="btn btn-primary mt8" id="b_save">Сохранить</button>
+        <button class="btn btn-outline mt8" id="b_shop" style="width:100%">🛒 Список покупок на день</button>`;
       // NOTE: it_note placeholder defined below
     } else {
       // недельное меню
@@ -1308,7 +2234,8 @@ async function renderDoctorMenu(a){
             ${items.length?items.map((it,i)=>`<div class="food-item"><div class="fi-name">${esc(it.name)} <span class="fi-qty">· ${it.qty} г</span></div><button class="fi-del" data-delw="${mn}:${i}">×</button></div>`).join(""):`<div class="small muted">Пусто</div>`}
           </div>`;
         }).join("")}
-        <button class="btn btn-primary mt8" id="b_save">Сохранить</button>`;
+        <button class="btn btn-primary mt8" id="b_save">Сохранить</button>
+        <button class="btn btn-outline mt8" id="b_shop" style="width:100%">🛒 Список покупок на неделю</button>`;
     }
   }
   function it_note(its){ return "" } // заметки по приёму — упрощённо
@@ -1323,12 +2250,35 @@ async function renderDoctorMenu(a){
     if(t.dataset.day!==undefined){ curDay=+t.dataset.day; draw() }
     else if(t.dataset.add){ openFoodPicker(c, async (sel)=>{ const date=state.sub.date||todayStr(); const arr=menu[date]||[]; arr.push({meal:t.dataset.add, name:sel.name, qty:sel.qty}); menu[date]=arr; await Store.setMenu(cid,menu); draw() }) }
     else if(t.dataset.addw){ openFoodPicker(c, async (sel)=>{ const dk="w"+curDay; const arr=menu[dk]||[]; arr.push({meal:t.dataset.addw, name:sel.name, qty:sel.qty}); menu[dk]=arr; await Store.setMenu(cid,menu); draw() }) }
-    else if(t.dataset.del){ const [mn,i]=t.dataset.del.split(":"); const date=state.sub.date||todayStr(); const arr=(menu[date]||[]); const idx = arr.findIndex((x,idx)=>x.meal===mn && idx>=0); /* удалить i-й элемент этого meal */ const filtered = arr.filter((x,idx)=>!(x.meal===mn && idx===+i+arr.filter((y,yy)=>y.meal===mn&&yy<i).length)); /* упрощаем: удаляем по индексу в meal-группе */ ; menu[date]=filtered; await Store.setMenu(cid,menu); draw() }
+    else if(t.dataset.del){ const [mn,i]=t.dataset.del.split(":"); const date=state.sub.date||todayStr(); const arr=menu[date]||[]; let n=-1; const filtered=arr.filter(x=>{ if(x.meal===mn){ n++; return n!==+i } return true }); menu[date]=filtered; await Store.setMenu(cid,menu); draw() }
     else if(t.dataset.delw){ const [mn,i]=t.dataset.delw.split(":"); const dk="w"+curDay; const arr=menu[dk]||[]; const filtered=arr.filter((x,idx)=>!(x.meal===mn&&idx===+i)); menu[dk]=filtered; await Store.setMenu(cid,menu); draw() }
     else if(t.id==="b_save"){ if(await ensureSupabase()) await sbUpsert("menu:"+cid, menu); toast("Меню сохранено"); }
+    else if(t.id==="b_shop"){ openShoppingPreview(menu, mode==="week", state.sub.date||todayStr()) }
     else if(t.id==="md_date"){ state.sub.date = t.value; draw() }
   };
   $("#menu_body",a).oninput = (e)=>{ if(e.target.id==="md_date"){ state.sub.date = e.target.value; draw() } };
+}
+
+/* Превью списка покупок для врача (из текущего меню клиента) */
+function openShoppingPreview(menuObj, week, dateKey){
+  const m = document.createElement("div"); m.className="modal-backdrop";
+  const groups = buildShoppingList(menuObj, week, dateKey);
+  const total = groups.reduce((s,g)=>s+g.items.length,0);
+  m.innerHTML = `<div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <h2>🛒 Список покупок</h2>
+    <p class="hint">${week?"Суммарно на неделю (w0–w6)":"На "+fmtDate(dateKey)} · ${total} позиций. Клиент видит этот список с чекбоксами во вкладке «Меню на неделю».</p>
+    ${groups.length?groups.map(g=>`
+      <div class="card card-tight" style="margin-bottom:8px">
+        <div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.5px">${g.cat}</div>
+        ${g.items.map(it=>`<div class="kv"><span class="k">${esc(it.name)}</span><span class="v">${round1(it.qty)} г</span></div>`).join("")}
+      </div>`).join("")
+    :`<div class="empty">Меню пусто — добавьте блюда</div>`}
+    <button class="btn btn-primary" id="sp_close">Закрыть</button>
+  </div>`;
+  m.onclick = ()=>m.remove();
+  document.body.appendChild(m);
+  $("#sp_close",m).onclick = ()=>m.remove();
 }
 
 /* Универсальный выбор блюда из базы */
@@ -1402,6 +2352,14 @@ async function renderClientHome(a){
     await sbPullClientData(c.id);
   }
   state.user = c;
+  // брендинг кабинета врача: цвет интерфейса + эмодзи-лого (асинхронно, без задержки экрана)
+  if(c.doctorCode && await ensureSupabase()){
+    getDoctorRec(c.doctorCode).then(rec=>{
+      applyBrand(rec&&rec.brand||null);
+      const lg = document.getElementById("cl_logo");
+      if(lg) lg.textContent = (rec&&rec.brand&&rec.brand.emoji) || "Р";
+    }).catch(()=>{});
+  } else applyBrand(null);
     const date = todayStr();
   const diary = await Store.getDiary(c.id, date);
   const norms = c.norms||{kcal:0,protein:0,fat:0,carb:0};
@@ -1414,14 +2372,39 @@ async function renderClientHome(a){
   const msgs = await Store.getMessages(c.id);
   const unread = msgs.filter(m=>m.from==="doctor"&&!m.read).length;
   const w = await Store.getWeight(c.id);
+  const habitLog = await Store.getHabitLog(c.id);
+  const waterToday = await Store.getWater(c.id, date);
+  const survey = await Store.getSurvey(c.id);
+  const wk = weekStart(date);
+  const wkEntry = survey.find(s=>s.week===wk);
+  // флаг воды в логе привычек держим синхронным с фактическим счётчиком воды
+  {
+    const t = habitLog[date]||{};
+    if(t.water !== (waterToday>=8)){
+      habitLog[date] = {...t, water: waterToday>=8};
+      await Store.setHabitLog(c.id, habitLog);
+      if(await ensureSupabase()) sbUpsert("habits:"+c.id, habitLog);
+    }
+  }
+  const streak = calcStreak(habitLog);
+  const cur = habitLog[date]||{};
+  // напоминания: перепланирование при каждом входе + баннер незаполненного
+  scheduleReminders();
+  const banner = await reminderBanner();
 
   a.innerHTML = `
     <div class="topbar">
-      <div class="logo">Р</div>
+      <div class="logo" id="cl_logo">Р</div>
       <h1>Привет, ${esc(c.name.split(" ")[0])}!</h1>
       <button class="btn-icon btn-outline" onclick="navigate('client_profile')">⚙</button>
     </div>
     <div class="screen">
+      ${banner?`<div class="card" style="border-left:4px solid var(--primary)">
+        <div class="flex aic jcb" style="gap:10px">
+          <div class="small" style="flex:1">${banner.t}</div>
+          <button class="btn btn-primary btn-sm" style="flex-shrink:0" onclick="navigate('${banner.act}')">${banner.btn}</button>
+        </div>
+      </div>`:""}
       <div class="card">
         <div class="flex aic jcb mb8">
           <div><div class="small muted">Сегодня съедено</div><div style="font-size:26px;font-weight:700">${kcal} <span class="small muted">/ ${norms.kcal||"—"} ккал</span></div></div>
@@ -1440,6 +2423,31 @@ async function renderClientHome(a){
         <div class="stat p"><div class="val">${unread}</div><div class="lbl">Новых сообщ.</div></div>
       </div>
 
+      <div class="section-title">Привычки дня</div>
+      <div class="card card-tight">
+        <div class="flex jcb aic mb8">
+          <div class="small muted">Отмечайте выполненное — врач видит дисциплину</div>
+          ${streak?`<div class="badge" style="background:#FEF3C7;color:#B45309;white-space:nowrap">🔥 ${streak} дн.</div>`:""}
+        </div>
+        ${HABITS.map(h=>{
+          const on = h.k==="water" ? waterToday>=8 : !!cur[h.k];
+          return `<div class="habit-row" data-habit="${h.k}">
+            <div><div class="h-name">${h.t}</div>${h.k==="water"?`<div class="h-sub">${waterToday}/8 — отметки воды в дневнике</div>`:""}</div>
+            <button class="h-check ${on?"on":""}" ${h.auto?"disabled":""}>${on?"✓":""}</button>
+          </div>`;
+        }).join("")}
+        <button class="btn btn-ghost btn-sm mt8" style="width:100%" onclick="navigate('client_habits')">Неделя привычек →</button>
+      </div>
+
+      <div class="section-title">Самочувствие недели</div>
+      <div class="card card-tight">
+        ${wkEntry
+          ?`<div class="small muted mb8">Неделя заполнена ✓ · энергия ${wkEntry.energy}/5, голод ${wkEntry.hunger}/5, настроение ${wkEntry.mood}/5, рацион ${wkEntry.diet}/5</div>
+            <button class="btn btn-outline btn-sm" style="width:100%" onclick="navigate('client_survey')">Изменить ответы</button>`
+          :`<div class="small mb8">Раз в неделю — 4 вопроса о самочувствии. Врач увидит динамику и скорректирует план.</div>
+            <button class="btn btn-primary btn-sm" style="width:100%" onclick="navigate('client_survey')">Заполнить опрос</button>`}
+      </div>
+
       <div class="section-title">Быстрые действия</div>
       <div class="card card-tight" style="display:flex;gap:8px">
         <button class="btn btn-primary btn-sm" style="flex:1" onclick="navigate('client_diary')">+ Записать еду</button>
@@ -1452,6 +2460,23 @@ async function renderClientHome(a){
     ${clientFab()}
     ${clientBottomNav("home")}
   `;
+  $(".screen",a).onclick = async (e)=>{
+    const b = e.target.closest(".h-check");
+    if(!b||b.disabled) return;
+    const row = b.closest(".habit-row");
+    const k = row && row.dataset.habit;
+    if(!k) return;
+    await idbQueue(async()=>{
+      const log = await Store.getHabitLog(c.id);
+      const entry = log[date]||{};
+      entry[k] = !entry[k];
+      if(k==="water") entry.water = waterToday>=8;
+      log[date] = entry;
+      await Store.setHabitLog(c.id, log);
+      if(await ensureSupabase()) sbUpsert("habits:"+c.id, log);
+    });
+    render();
+  };
 }
 
 async function clientMenuToday(c){
@@ -1511,6 +2536,7 @@ async function renderClientDiary(a){
   if(!c||c.role!=="client"){ navigate("client_home"); return }
   const date = state.sub.date || todayStr();
   const diary = await Store.getDiary(c.id, date);
+  const water = await Store.getWater(c.id, date);
   const norms = c.norms||{};
   const kcal = diary.reduce((s,x)=>s+x.kcal,0);
   const meals = ["Завтрак","Обед","Перекус","Ужин"];
@@ -1528,6 +2554,16 @@ async function renderClientDiary(a){
           <div class="small muted">из ${norms.kcal||"—"}</div>
         </div>
       </div>
+      <div class="card mt8">
+        <div class="flex jcb aic mb8">
+          <div><div class="small muted">Вода (стакан = 250 мл)</div><div style="font-size:20px;font-weight:700">${water} / 8 <span class="small muted" style="font-weight:400">≈ ${water*250} мл</span></div></div>
+          <div class="flex gap8">
+            <button class="btn btn-outline btn-sm" id="w_minus" style="width:auto;padding:8px 16px;font-size:18px">−</button>
+            <button class="btn btn-primary btn-sm" id="w_plus" style="width:auto;padding:8px 14px">+ стакан</button>
+          </div>
+        </div>
+        <div class="bar p"><div style="width:${clamp(water/8*100,0,100)}%"></div></div>
+      </div>
       ${meals.map(m=>{
         const its = diary.filter(x=>x.meal===m);
         const mk = its.reduce((s,x)=>s+x.kcal,0);
@@ -1541,6 +2577,18 @@ async function renderClientDiary(a){
     ${clientBottomNav("diary")}
   `;
   $("#d_date",a).oninput = (e)=>{ state.sub.date = e.target.value; render() };
+  const saveWater = async (delta)=>{
+    await idbQueue(async()=>{
+      const cur = await Store.getWater(c.id, date);
+      const n = clamp(cur+delta, 0, 99);
+      await Store.setWater(c.id, date, n);
+      if(await ensureSupabase()) sbUpsert(`water:${c.id}:${date}`, n);
+      render();
+    });
+  };
+  const wp = $("#w_plus",a), wm = $("#w_minus",a);
+  if(wp) wp.onclick = ()=>saveWater(1);
+  if(wm) wm.onclick = ()=>saveWater(-1);
   $(".screen",a).onclick = async (e)=>{
     const t = e.target.closest("[data-add],[data-del]");
     if(!t) return;
@@ -1582,11 +2630,15 @@ async function renderClientMenu(a){
       </div>
       <div class="section-title">${fmtDateFull(date)}</div>
       ${html}
+      <button class="btn btn-primary btn-sm mt8" style="width:100%" id="b_pdf">📄 Экспорт PDF: план питания и рекомендации</button>
+      <p class="hint center mt4">В окне печати выберите «Сохранить как PDF» — файл можно сохранить или отправить себе.</p>
+      <button class="btn btn-outline btn-sm mt8" style="width:100%" onclick="navigate('client_weekmenu')">Меню на неделю →</button>
       <div class="card"><div class="small muted center">Меню составляет ваш врач. Если хотите что-то изменить — напишите в чат.</div></div>
     </div>
     ${clientBottomNav("menu")}
   `;
   $("#m_date",a).oninput = (e)=>{ state.sub.date = e.target.value; render() };
+  $("#b_pdf",a).onclick = ()=>printClientPlan(c, date);
 }
 
 /* ---------- Вес (клиент) ---------- */
@@ -1594,6 +2646,8 @@ async function renderClientWeight(a){
   const c = state.user;
   if(!c||c.role!=="client"){ navigate("client_home"); return }
   const w = await Store.getWeight(c.id);
+  const meas = await Store.getMeas(c.id);
+  const lastW = w.length?w[w.length-1].weight:null;
   a.innerHTML = `
     <div class="topbar">
       <button class="btn-icon btn-outline" onclick="navigate('client_home')">←</button>
@@ -1606,6 +2660,20 @@ async function renderClientWeight(a){
           <div class="small muted">цель: ${c.goal==="lose"?"снижение":c.goal==="gain"?"набор":"поддержание"}</div>
         </div>
       </div>
+      ${(()=>{ const tw=c.targetWeight; if(!tw) return `<div class="card mt8"><div class="small muted">Желаемый вес не указан — укажите его в «🩺 Анкета здоровья», чтобы видеть прогресс к цели.</div></div>`;
+        if(!lastW||w.length<2) return "";
+        const startW = w[0].weight;
+        const total = Math.abs(startW-tw);
+        const done = total>0.05 ? clamp(Math.abs(startW-lastW)/total*100,0,100) : (Math.abs(lastW-tw)<=0.2?100:0);
+        const rest = round1(lastW-tw);
+        return `<div class="card mt8">
+          <div class="flex jcb aic mb8">
+            <div class="small muted">Цель: <b style="color:var(--text)">${tw} кг</b></div>
+            <div class="small muted">${Math.abs(rest)<0.15?"цель достигнута 🎉":(rest>0?`осталось сбросить ${rest} кг`:`осталось набрать ${round1(-rest)} кг`)}</div>
+          </div>
+          <div class="bar p"><div style="width:${done}%"></div></div>
+          <div class="small muted mt8">Прогресс от стартового ${startW} кг: ${Math.round(done)}%</div>
+        </div>`; })()}
       ${w.length>1?`<div class="chart-wrap mt8">${makeWeightChart(w)}</div>`:`<div class="empty"><span class="ico">⚖</span>Запишите вес ещё раз, чтобы увидеть динамику</div>`}
       <div class="section-title">Записать новый замер</div>
       <div class="card">
@@ -1615,6 +2683,20 @@ async function renderClientWeight(a){
       <div class="section-title">История</div>
       <div class="card">
         ${w.length?w.slice().reverse().map(x=>`<div class="kv"><span class="k">${fmtDate(x.date)}</span><span class="v">${x.weight} кг</span></div>`).join(""):`<div class="small muted">Нет записей</div>`}
+      </div>
+      <div class="section-title">Замеры тела, см</div>
+      <div class="card">
+        <div class="field"><label>Дата замера</label><input type="date" id="me_date" value="${todayStr()}" style="border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-size:15px;width:100%"></div>
+        <div class="field-row">
+          <div class="field"><label>Грудь</label><input id="me_chest" type="number" inputmode="decimal" step="0.5" placeholder="92"></div>
+          <div class="field"><label>Талия</label><input id="me_waist" type="number" inputmode="decimal" step="0.5" placeholder="78"></div>
+        </div>
+        <div class="field"><label>Бёдра</label><input id="me_hip" type="number" inputmode="decimal" step="0.5" placeholder="98"></div>
+        <button class="btn btn-primary" id="me_save">Сохранить замеры</button>
+        <p class="hint">Замеры видны врачу в вашей карточке. Записывайте раз в 1–2 недели — так видно динамику даже когда вес стоит.</p>
+      </div>
+      <div class="card">
+        ${meas.length?meas.slice().reverse().slice(0,10).map(x=>`<div class="kv"><span class="k">${fmtDate(x.date)}</span><span class="v">${x.chest??"—"} / ${x.waist??"—"} / ${x.hip??"—"}</span></div>`).join("")+(meas.length>10?`<div class="small muted mt8">последние 10 из ${meas.length}</div>`:`<div class="small muted mt8">грудь / талия / бёдра</div>`):`<div class="small muted">Замеров пока нет</div>`}
       </div>
     </div>
     ${clientBottomNav("weight")}
@@ -1632,6 +2714,258 @@ async function renderClientWeight(a){
     if(await ensureSupabase()) sbUpsert("weight:"+c.id, arr);
     toast("Сохранено!");
     render();
+  };
+  $("#me_save",a).onclick = async ()=>{
+    const d = $("#me_date",a).value || todayStr();
+    const chest = +$("#me_chest",a).value || null;
+    const waist = +$("#me_waist",a).value || null;
+    const hip = +$("#me_hip",a).value || null;
+    if(!chest && !waist && !hip){ toast("Введите хотя бы один замер"); return }
+    const arr = await Store.getMeas(c.id);
+    const ex = arr.find(x=>x.date===d);
+    if(ex){ if(chest) ex.chest=chest; if(waist) ex.waist=waist; if(hip) ex.hip=hip }
+    else arr.push({date:d, chest, waist, hip});
+    arr.sort((x,y)=>x.date.localeCompare(y.date));
+    await Store.setMeas(c.id, arr);
+    if(await ensureSupabase()) sbUpsert("meas:"+c.id, arr);
+    toast("Замеры сохранены");
+    render();
+  };
+}
+
+/* ---------- Меню на неделю (клиент) ---------- */
+async function renderClientWeekMenu(a){
+  const c = state.user;
+  if(!c||c.role!=="client"){ navigate("client_home"); return }
+  const menu = await Store.getMenu(c.id);
+  const meta = await Store.getMenuMeta(c.id);
+  const days = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  const meals = ["Завтрак","Обед","Перекус","Ужин"];
+  const ws = weekStart(todayStr());
+  let body = "";
+  for(let i=0;i<7;i++){
+    const d = new Date(ws+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+i);
+    const ds = d.toISOString().slice(0,10);
+    const items = meta.mode==="week" ? (menu["w"+i]||[]) : (menu[ds]||[]);
+    const isToday = ds===todayStr();
+    body += `<div class="meal-block"${isToday?' style="border-left:3px solid var(--primary);padding-left:8px"':''}>
+      <div class="meal-head"><h3>${days[i]} · ${fmtDate(ds)}${isToday?" · сегодня":""}</h3></div>
+      ${meals.map(mn=>(items||[]).filter(x=>x.meal===mn).map(it=>`<div class="food-item"><div class="fi-name">${esc(it.name)}</div><div class="fi-qty">${it.qty} г</div></div>`).join("")).join("")}
+      ${(items||[]).length?"":`<div class="small muted">— день ещё не заполнен —</div>`}
+    </div>`;
+  }
+  a.innerHTML = `
+    <div class="topbar">
+      <button class="btn-icon btn-outline" onclick="navigate('client_menu')">←</button>
+      <h1>Меню на неделю</h1>
+    </div>
+    <div class="screen">
+      <button class="btn btn-primary" style="width:100%" onclick="navigate('client_shopping')">🛒 Список покупок на неделю</button>
+      <div class="section-title">Неделя с ${fmtDate(ws)}</div>
+      ${body}
+      <div class="card"><div class="small muted center">Меню составил ваш врач. Продукты для списка покупок собираются автоматически.</div></div>
+    </div>
+    ${clientBottomNav("menu")}
+  `;
+}
+
+/* ---------- Список покупок (клиент) ---------- */
+async function renderClientShopping(a){
+  const c = state.user;
+  if(!c||c.role!=="client"){ navigate("client_home"); return }
+  const menu = await Store.getMenu(c.id);
+  const meta = await Store.getMenuMeta(c.id);
+  const shop = await Store.getShopping(c.id);
+  const checked = shop.checked||{};
+  const week = meta.mode==="week";
+  const groups = buildShoppingList(menu, week, state.sub.date||todayStr());
+  const total = groups.reduce((s,g)=>s+g.items.length,0);
+  const done = groups.reduce((s,g)=>s+g.items.filter(x=>checked[x.name]).length,0);
+  a.innerHTML = `
+    <div class="topbar">
+      <button class="btn-icon btn-outline" onclick="navigate('client_weekmenu')">←</button>
+      <h1>🛒 Покупки</h1>
+    </div>
+    <div class="screen">
+      <div class="card">
+        <div class="flex jcb aic mb8"><b>${week?"На неделю":"На "+fmtDate(state.sub.date||todayStr())}</b><span class="small muted">${done} из ${total} куплено</span></div>
+        <div class="bar p"><div style="width:${total?clamp(done/total*100,0,100):0}%"></div></div>
+      </div>
+      ${groups.length?groups.map(g=>`
+        <div class="card card-tight">
+          <div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.5px">${g.cat}</div>
+          ${g.items.map(it=>`
+            <div class="habit-row" data-name="${esc(it.name)}">
+              <div><div class="h-name"${checked[it.name]?' style="text-decoration:line-through;color:var(--muted)"':''}>${esc(it.name)}</div></div>
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+                <span class="small muted">${round1(it.qty)} г</span>
+                <button class="h-check ${checked[it.name]?"on":""}">${checked[it.name]?"✓":""}</button>
+              </div>
+            </div>`).join("")}
+        </div>`).join("")
+      :`<div class="empty"><span class="ico">🛒</span>Меню пока пусто — список появится автоматически из меню врача</div>`}
+      ${total?`<button class="btn btn-ghost btn-sm" id="sp_reset" style="width:100%">Сбросить отметки</button>`:""}
+    </div>
+    ${clientBottomNav("menu")}
+  `;
+  $(".screen",a).onclick = async (e)=>{
+    if(e.target.id==="sp_reset"){
+      await idbQueue(async()=>{
+        const sh = {checked:{}, updatedAt:Date.now()};
+        await Store.setShopping(c.id, sh);
+        if(await ensureSupabase()) sbUpsert("shopping:"+c.id, sh);
+      });
+      render(); return;
+    }
+    const b = e.target.closest(".h-check");
+    if(!b) return;
+    const name = b.closest(".habit-row").dataset.name;
+    await idbQueue(async()=>{
+      const sh = await Store.getShopping(c.id);
+      sh.checked = sh.checked||{};
+      if(sh.checked[name]) delete sh.checked[name]; else sh.checked[name]=true;
+      sh.updatedAt = Date.now();
+      await Store.setShopping(c.id, sh);
+      if(await ensureSupabase()) sbUpsert("shopping:"+c.id, sh);
+    });
+    render();
+  };
+}
+
+/* ---------- Неделя привычек (клиент) ---------- */
+async function renderClientHabits(a){
+  const c = state.user;
+  if(!c||c.role!=="client"){ navigate("client_home"); return }
+  const date = todayStr();
+  const habitLog = await Store.getHabitLog(c.id);
+  const waterToday = await Store.getWater(c.id, date);
+  { // флаг воды держим синхронным с фактическим счётчиком
+    const t = habitLog[date]||{};
+    if(t.water !== (waterToday>=8)){
+      habitLog[date] = {...t, water: waterToday>=8};
+      await Store.setHabitLog(c.id, habitLog);
+      if(await ensureSupabase()) sbUpsert("habits:"+c.id, habitLog);
+    }
+  }
+  const cur = habitLog[date]||{};
+  const streak = calcStreak(habitLog);
+  const days = []; // последние 7 дней, включая сегодня
+  for(let i=6;i>=0;i--){ const d=new Date(date+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()-i); days.push(d.toISOString().slice(0,10)) }
+  const totalDays = Object.keys(habitLog).length;
+  const doneCount = days.filter(d=>{ const e=habitLog[d]; return e&&HABITS.every(h=>!!e[h.k]) }).length;
+  a.innerHTML = `
+    <div class="topbar">
+      <button class="btn-icon btn-outline" onclick="navigate('client_home')">←</button>
+      <h1>Неделя привычек</h1>
+    </div>
+    <div class="screen">
+      <div class="card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A">
+        <div class="flex jcb aic">
+          <div><div class="small muted" style="color:#92400E">Серия дней, когда выполнено всё</div>
+          <div style="font-size:30px;font-weight:800;color:#B45309">${streak?`🔥 ${streak}`:"0"} <span class="small" style="font-weight:400;color:#92400E">дн. подряд</span></div></div>
+          <div class="small muted" style="color:#92400E;text-align:right">закрыто дней<br>за 7 дней: <b>${doneCount}/7</b></div>
+        </div>
+      </div>
+      <div class="section-title">Отметить сегодня</div>
+      <div class="card card-tight" id="hb_list">
+        ${HABITS.map(h=>{
+          const on = h.k==="water" ? waterToday>=8 : !!cur[h.k];
+          return `<div class="habit-row" data-habit="${h.k}">
+            <div><div class="h-name">${h.t}</div>${h.k==="water"?`<div class="h-sub">${waterToday}/8 — добавьте стаканы в дневнике питания</div>`:""}</div>
+            <button class="h-check ${on?"on":""}" ${h.auto?"disabled":""}>${on?"✓":""}</button>
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="section-title">Последние 7 дней</div>
+      <div class="card">
+        <table class="habit-grid">
+          <tr><th></th>${days.map(d=>`<th>${weekDay(d)}<div class="small muted" style="font-weight:400">${new Date(d+"T12:00:00Z").getUTCDate()}</div></th>`).join("")}</tr>
+          ${HABITS.map(h=>`<tr><td class="hg-name">${h.s}</td>${days.map(d=>{ const e=habitLog[d]; if(!e) return `<td class="mut">–</td>`; const on=!!e[h.k]; return `<td class="${on?"ok":"no"}">${on?"●":"○"}</td>` }).join("")}</tr>`).join("")}
+        </table>
+        <p class="hint">● выполнено · ○ отмечено, но не выполнено · – день без отметок</p>
+      </div>
+      <div class="card" style="background:var(--primary-lighter);border:1px solid var(--primary-light)">
+        <div class="small muted">Серия растёт, только если выполнены ВСЕ привычки дня. Вода засчитывается автоматически из дневника питания. Врач видит вашу дисциплину в карточке.</div>
+      </div>
+    </div>
+    ${clientBottomNav("home")}
+  `;
+  $("#hb_list",a).onclick = async (e)=>{
+    const b = e.target.closest(".h-check");
+    if(!b||b.disabled) return;
+    const row = b.closest(".habit-row");
+    const k = row && row.dataset.habit;
+    if(!k) return;
+    await idbQueue(async()=>{
+      const log = await Store.getHabitLog(c.id);
+      const entry = log[date]||{};
+      entry[k] = !entry[k];
+      if(k==="water") entry.water = waterToday>=8;
+      log[date] = entry;
+      await Store.setHabitLog(c.id, log);
+      if(await ensureSupabase()) sbUpsert("habits:"+c.id, log);
+    });
+    render();
+  };
+}
+
+/* ---------- Опрос самочувствия (клиент, раз в неделю) ---------- */
+async function renderClientSurvey(a){
+  const c = state.user;
+  if(!c||c.role!=="client"){ navigate("client_home"); return }
+  const survey = await Store.getSurvey(c.id);
+  const wk = weekStart(todayStr());
+  const wkEntry = survey.find(s=>s.week===wk);
+  const sel = {energy:wkEntry?wkEntry.energy:null, hunger:wkEntry?wkEntry.hunger:null, mood:wkEntry?wkEntry.mood:null, diet:wkEntry?wkEntry.diet:null};
+  const wkEnd = new Date(new Date(wk+"T12:00:00Z").getTime()+6*86400000).toISOString().slice(0,10);
+  a.innerHTML = `
+    <div class="topbar">
+      <button class="btn-icon btn-outline" onclick="navigate('client_home')">←</button>
+      <h1>Самочувствие</h1>
+    </div>
+    <div class="screen">
+      <div class="card" style="background:var(--primary-lighter);border:1px solid var(--primary-light)">
+        <div class="small muted">Неделя ${fmtDate(wk)} — ${fmtDate(wkEnd)}. Оцените, как чувствует себя организм: честные ответы = точная корректировка рациона.</div>
+      </div>
+      <div class="section-title">4 вопроса</div>
+      <div class="card" id="sv_body">
+        ${SURVEY_QS.map(q=>`
+          <div class="mb16" data-q="${q.k}">
+            <div style="font-weight:600;margin-bottom:4px">${q.t}</div>
+            <div class="flex jcb mb8"><span class="small muted">${q.lo}</span><span class="small muted" style="text-align:right">${q.hi}</span></div>
+            <div class="scale-row">${[1,2,3,4,5].map(v=>`<button class="scale-chip ${sel[q.k]===v?"sel":""}" data-v="${v}">${v}</button>`).join("")}</div>
+          </div>`).join("")}
+        <div class="field"><label>Комментарий врачу (необязательно)</label><textarea id="sv_note" placeholder="напр. на выходных был(а) праздник">${esc(wkEntry&&wkEntry.note||"")}</textarea></div>
+        <button class="btn btn-primary" id="sv_save">${wkEntry?"Обновить ответы":"Сохранить опрос"}</button>
+        ${wkEntry?`<p class="hint">Эта неделя уже заполнена — ответы можно обновлять в любой день недели.</p>`:""}
+      </div>
+      ${survey.length>=2?`<div class="section-title">Динамика</div>${makeSurveyChart(survey)}`:""}
+      ${survey.length?`<div class="section-title">История</div>
+      <div class="card">
+        ${survey.slice().sort((x,y)=>y.week.localeCompare(x.week)).slice(0,8).map(e=>`<div class="kv"><span class="k">нед. с ${fmtDate(e.week)}</span><span class="v">${e.energy} / ${e.hunger} / ${e.mood} / ${e.diet}</span></div>`).join("")}
+        <div class="small muted mt8">энергия / голод / настроение / рацион — по шкале 1–5</div>
+      </div>`:""}
+    </div>
+    ${clientBottomNav("home")}
+  `;
+  $("#sv_body",a).onclick = (e)=>{
+    const chip = e.target.closest(".scale-chip");
+    if(!chip) return;
+    const q = chip.closest("[data-q]").dataset.q;
+    sel[q] = +chip.dataset.v;
+    $$(".scale-chip", chip.closest("[data-q]")).forEach(b=>b.classList.toggle("sel", b===chip));
+  };
+  $("#sv_save",a).onclick = async ()=>{
+    if(SURVEY_QS.some(q=>!sel[q.k])){ toast("Оцените все 4 пункта"); return }
+    const arr = await Store.getSurvey(c.id);
+    const entry = {week:wk, date:todayStr(), energy:sel.energy, hunger:sel.hunger, mood:sel.mood, diet:sel.diet, note:$("#sv_note",a).value.trim()};
+    const idx = arr.findIndex(s=>s.week===wk);
+    if(idx>=0) arr[idx]=entry; else arr.push(entry);
+    arr.sort((x,y)=>x.week.localeCompare(y.week));
+    await Store.setSurvey(c.id, arr);
+    if(await ensureSupabase()) sbUpsert("survey:"+c.id, arr);
+    toast("Опрос сохранён — врач увидит динамику");
+    navigate("client_home");
   };
 }
 
@@ -1665,7 +2999,7 @@ async function renderClientChat(a){
       </div>
       <div class="chat-input">
         <textarea id="ci" placeholder="Сообщение..." rows="1"></textarea>
-        <button id="cp">📷</button>
+        <button id="cp">📷</button><button id="cf" title="Документ">📎</button>
         <button id="cs">➤</button>
       </div>
     </div>
@@ -1693,6 +3027,22 @@ async function renderClientChat(a){
   $("#cs",a).onclick = send;
   ci.onkeydown = e=>{ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send() } };
   ci.oninput = ()=>{ ci.style.height="auto"; ci.style.height=ci.scrollHeight+"px" };
+  // отправка файла-документа врачу (анализы, выписки — врач откроет и посмотрит)
+  $("#cf",a).onclick = ()=>{
+    const inp = document.createElement("input"); inp.type="file";
+    inp.onchange = async ()=>{
+      const f = inp.files[0]; if(!f) return;
+      toast("Загружаем файл...");
+      try{
+        const url = await uploadFileAny(f);
+        const m = {id:uid(), from:"client", file:url, fname:f.name, fsize:f.size, ftype:f.type||"", text:"", time:Date.now(), read:false};
+        msgs.push(m); await Store.setMessages(c.id, msgs);
+        if(await ensureSupabase()) sbUpsert("messages:"+c.id, msgs);
+        cm.insertAdjacentHTML("beforeend", msgHtml(m,c)); cm.scrollTop = cm.scrollHeight;
+      }catch(e){ toast(e.message||"Не удалось отправить файл") }
+    };
+    inp.click();
+  };
   $("#cp",a).onclick = ()=>{
     const inp = document.createElement("input"); inp.type="file"; inp.accept="image/*"; inp.capture="environment";
     inp.onchange = async ()=>{
@@ -1710,7 +3060,7 @@ async function renderClientChat(a){
   subscribeMessages(c.id, async (newArr)=>{
     // перерисовываем при любом расхождении контента с экраном (не только по длине)
     const prevCount = cm.querySelectorAll(".msg").length;
-    const changed = newArr.length!==prevCount || cm.innerText.replace(/\s+/g,"")!==newArr.map(m=>(m.text||m.photo||"")).join("");
+    const changed = newArr.length!==prevCount || cm.innerText.replace(/\s+/g,"")!==newArr.map(m=>(m.text||m.photo||m.file||"")).join("");
     if(changed){
       // отметить прочитанными новые от врача
       let readChanged=false;
@@ -1726,6 +3076,132 @@ async function renderClientChat(a){
 }
 
 /* ---------- Профиль / настройки (клиент) ---------- */
+/* Карточка клиента у врача: телефон, контакты, заметки, услуги (info:<cid>) */
+async function notesTabHtml(cid){
+  let info = (await idbGet("info:"+cid))||{};
+  if(await ensureSupabase()){
+    const ri = await sbFetch("info:"+cid);
+    if(ri){ info=ri; await idbSet("info:"+cid,ri) }
+  }
+  const svc = Array.isArray(info.services)?info.services:[];
+  const filled = !!(info.phone||info.contacts||info.notes||svc.length);
+  return `
+    <div class="card">
+      ${filled?"":`<div class="badge badge-warn mb8">Карточка не заполнена — добавьте телефон, контакты и заметки</div>`}
+      <div class="field"><label>Телефон</label><input id="n_phone" type="tel" inputmode="tel" value="${esc(info.phone||"")}" placeholder="+7 900 000-00-00"></div>
+      <div class="field"><label>Контакты (e-mail, Telegram…)</label><textarea id="n_contacts" placeholder="mail@example.com, @nickname — чем удобнее связь">${esc(info.contacts||"")}</textarea></div>
+      <div class="field"><label>Заметки о клиенте</label><textarea id="n_notes" placeholder="Предпочтения, здоровье, договорённости, история работы">${esc(info.notes||"")}</textarea></div>
+      <button class="btn btn-primary btn-sm" id="n_save">Сохранить</button>
+    </div>
+    <button class="btn btn-outline btn-sm" style="width:100%" id="d_pdf">📄 PDF для клиента: нормы, меню и рекомендации</button>
+    <p class="hint center mt4">Откроется окно печати — выберите «Сохранить как PDF» и отправьте файл клиенту.</p>
+    <div class="section-title">Услуги</div>
+    <div class="card">
+      ${svc.length?svc.map(s=>`<div class="list-item" style="cursor:default"><div class="li-body"><div class="li-title">${esc(s.name)}</div><div class="li-sub">${esc([s.date,s.price?s.price+" ₽":""].filter(Boolean).join(" · ")||"—")}</div></div><button class="btn-icon btn-outline" data-svcdel="${esc(s.id)}" title="Удалить">✕</button></div>`).join(""):`<p class="small muted mb8">Пока нет услуг. Добавьте: консультация, план питания, сопровождение — с датой и стоимостью.</p>`}
+      <div class="field mt8"><label>Новая услуга</label><input id="svc_name" placeholder="Консультация, 60 мин"></div>
+      <div class="flex gap8">
+        <div class="field" style="flex:1"><label>Дата</label><input id="svc_date" type="date"></div>
+        <div class="field" style="flex:1"><label>Стоимость, ₽</label><input id="svc_price" type="number" inputmode="numeric" placeholder="5000"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" id="svc_add">+ Добавить услугу</button>
+    </div>`;
+}
+async function saveClientInfo(cid, info){
+  await idbSet("info:"+cid, info);
+  if(await ensureSupabase()) await sbUpsert("info:"+cid, info);
+}
+function bindNotesTab(cid, body){
+  // собрать значения полей формы поверх текущего info (услуги хранятся отдельно)
+  const collect = async ()=>{
+    const prev = (await idbGet("info:"+cid))||{};
+    return {...prev, phone:$("#n_phone",body).value.trim(), contacts:$("#n_contacts",body).value.trim(), notes:$("#n_notes",body).value.trim()};
+  };
+  $("#n_save",body).onclick = async ()=>{ await saveClientInfo(cid, await collect()); toast("Заметки сохранены") };
+  $("#d_pdf",body).onclick = async ()=>{
+    const cl = await Store.getClient(cid);
+    if(cl) printClientPlan(cl);
+  };
+  const redraw = async ()=>{ body.innerHTML = await notesTabHtml(cid); bindNotesTab(cid, body) };
+  $("#svc_add",body).onclick = async ()=>{
+    const name = $("#svc_name",body).value.trim();
+    if(!name){ toast("Введите название услуги"); return }
+    const info = await collect();
+    const svc = Array.isArray(info.services)?info.services:[];
+    svc.push({id:uid(), name, date:$("#svc_date",body).value||"", price:+$("#svc_price",body).value||null});
+    info.services = svc;
+    await saveClientInfo(cid, info);
+    toast("Услуга добавлена");
+    await redraw();
+  };
+  body.onclick = async (e)=>{
+    const del = e.target.closest("[data-svcdel]");
+    if(!del) return;
+    const info = await collect();
+    info.services = (Array.isArray(info.services)?info.services:[]).filter(s=>s.id!==del.dataset.svcdel);
+    await saveClientInfo(cid, info);
+    toast("Услуга удалена");
+    await redraw();
+  };
+}
+
+/* Настройки клиента (врач): правка анкеты, пересчёт норм, скрытие из списка */
+async function renderClientSettings(a){
+  const doctor = state.user;
+  if(!doctor||doctor.role!=="doctor"){ navigate("doctor_home"); return }
+  const cid = state.sub.cid;
+  const c = await Store.getClient(cid);
+  if(!c){ navigate("doctor_home"); return }
+  a.innerHTML = `
+    <div class="topbar">
+      <button class="btn-icon btn-outline" onclick="navigate('doctor_client',{cid:'${cid}'})">←</button>
+      <h1>Настройки клиента</h1>
+    </div>
+    <div class="screen">
+      <div class="card">
+        <div class="field"><label>Имя</label><input id="cs_name" value="${esc(c.name)}"></div>
+        <div class="flex gap8">
+          <div class="field" style="flex:1"><label>Возраст</label><input id="cs_age" type="number" inputmode="numeric" value="${c.age||""}"></div>
+          <div class="field" style="flex:1"><label>Пол</label><select id="cs_sex"><option value="f"${c.sex!=="m"?" selected":""}>жен.</option><option value="m"${c.sex==="m"?" selected":""}>муж.</option></select></div>
+        </div>
+        <div class="flex gap8">
+          <div class="field" style="flex:1"><label>Рост, см</label><input id="cs_height" type="number" inputmode="numeric" value="${c.height||""}"></div>
+          <div class="field" style="flex:1"><label>Вес, кг</label><input id="cs_weight" type="number" inputmode="decimal" value="${c.weight||""}"></div>
+        </div>
+        <div class="field"><label>Активность</label><select id="cs_act">${ACTIVITY.map(x=>`<option value="${x.v}"${c.activity===x.v?" selected":""}>${x.t}</option>`).join("")}</select></div>
+        <div class="field"><label>Цель</label><select id="cs_goal">${GOALS.map(g=>`<option value="${g.v}"${c.goal===g.v?" selected":""}>${g.t}</option>`).join("")}</select></div>
+        <div class="field"><label>Желаемый вес, кг</label><input id="cs_target" type="number" inputmode="decimal" value="${c.targetWeight||""}"></div>
+        <div class="field"><label>Ограничения / аллергии</label><textarea id="cs_alerg">${esc(c.alerg||"")}</textarea></div>
+        <button class="btn btn-primary" id="cs_save">Сохранить и пересчитать нормы</button>
+        <p class="hint">Нормы пересчитываются по Миффлину-Сан Жеору автоматически. Клиент увидит обновлённые значения у себя после синхронизации.</p>
+      </div>
+      <div class="section-title">Список клиентов</div>
+      <div class="card">
+        <p class="small muted mb8">Клиент будет скрыт из вашего списка. Его данные останутся в облаке — он сможет пользоваться приложением дальше.</p>
+        <button class="btn btn-danger btn-sm" id="cs_hide">Скрыть клиента из списка</button>
+      </div>
+    </div>
+    ${doctorBottomNav("")}
+  `;
+  $("#cs_save",a).onclick = async ()=>{
+    const name=$("#cs_name",a).value.trim(); if(!name){ toast("Введите имя"); return }
+    const upd={...c, name, sex:$("#cs_sex",a).value, age:+$("#cs_age",a).value||null, height:+$("#cs_height",a).value||null, weight:+$("#cs_weight",a).value||null, activity:+$("#cs_act",a).value, goal:$("#cs_goal",a).value, targetWeight:+$("#cs_target",a).value||null, alerg:$("#cs_alerg",a).value.trim()};
+    upd.norms = calcNorms(upd) || c.norms;
+    await Store.setClient(upd);
+    // дождаться записи в облако: следующий экран тянет профиль оттуда,
+    // при fire-and-forget он перезаписал бы правки старыми данными
+    if(await ensureSupabase()) await sbUpsert("user:"+upd.id, upd);
+    toast("Сохранено, нормы пересчитаны");
+    navigate("doctor_client",{cid});
+  };
+  $("#cs_hide",a).onclick = async ()=>{
+    if(!confirm("Скрыть "+c.name+" из списка клиентов?")) return;
+    const hidden = (await idbGet("hidden_clients"))||[];
+    if(!hidden.includes(cid)){ hidden.push(cid); await idbSet("hidden_clients", hidden) }
+    toast("Клиент скрыт из списка");
+    navigate("doctor_home");
+  };
+}
+
 async function renderClientProfile(a){
   const c = state.user;
   if(!c||c.role!=="client"){ navigate("client_home"); return }
@@ -1740,7 +3216,8 @@ async function renderClientProfile(a){
           <div class="avatar" style="width:54px;height:54px;font-size:20px">${initials(c.name)}</div>
           <div><div style="font-weight:600;font-size:17px">${esc(c.name)}</div><div class="small muted">${c.age?c.age+" лет, ":""}${c.sex==="m"?"муж.":"жен."}</div></div>
         </div>
-        <button class="btn btn-outline btn-sm mt8" style="width:100%" onclick="navigate('client_weight')">⚖ Контроль веса и динамика</button>
+        <button class="btn btn-outline btn-sm mt8" style="width:100%" onclick="navigate('client_weight')">⚖ Контроль веса, замеры и динамика</button>
+        <button class="btn btn-outline btn-sm mt8" style="width:100%" onclick="navigate('client_health')">🩺 Анкета здоровья ${c.health?"✓ заполнена":"— заполнить"}</button>
       </div>
       <div class="section-title">Мои нормы</div>
       <div class="card">
@@ -1750,6 +3227,8 @@ async function renderClientProfile(a){
         <div class="kv"><span class="k">Углеводы</span><span class="v">${c.norms?c.norms.carb:"—"} г</span></div>
         <div class="kv"><span class="k">Базовый обмен</span><span class="v">${c.norms?c.norms.bmr:"—"} ккал</span></div>
       </div>
+      <div class="section-title">Мои данные и услуги</div>
+      <div class="card" id="cp_info"><p class="small muted">Загрузка…</p></div>
       <div class="section-title">Анкета</div>
       <div class="card">
         <div class="kv"><span class="k">Рост</span><span class="v">${c.height||"—"} см</span></div>
@@ -1767,18 +3246,49 @@ async function renderClientProfile(a){
         <p class="small"><b>Android (Chrome):</b> меню ⋮ → «Установить приложение».</p>
         <p class="small muted">Или отсканируйте QR-код со второго телефона — на странице установки.</p>
       </div>
+      <div class="section-title">🔔 Напоминания</div>
+      <div class="card">
+        <div id="rem_perm" style="display:none"><p class="small mb8">Чтобы напоминания приходили даже при закрытом приложении, разрешите уведомления:</p><button class="btn btn-primary btn-sm" id="b_rem_perm" style="width:100%">Разрешить уведомления</button><div class="divider mt8"></div></div>
+        <label class="flex aic jcb" style="padding:4px 0"><span class="small">Напоминать мне</span><input type="checkbox" id="rem_on" style="width:22px;height:22px;accent-color:var(--primary)"></label>
+        <div class="kv" style="padding:6px 0"><span class="k">⚖️ Взвеситься утром</span><span class="v"><input type="time" id="rem_weight" style="border:none;font-size:16px;color:var(--text);background:transparent;text-align:right"></span></div>
+        <div class="kv" style="padding:6px 0"><span class="k">📔 Заполнить дневник вечером</span><span class="v"><input type="time" id="rem_diary" style="border:none;font-size:16px;color:var(--text);background:transparent;text-align:right"></span></div>
+        <p class="hint">${remindSupported()?"На Android установленное приложение пришлёт push даже при закрытом экране.":"На этом устройстве отложенные push ограничены — покажем напоминание при входе в приложение."}</p>
+      </div>
       <div class="section-title">Сброс</div>
       <button class="btn btn-danger" id="b_reset">Выйти и стереть данные на устройстве</button>
       <p class="hint center mt8">Внимание: это удалит вашу анкету и дневник с этого телефона. Облачные данные врача не затронет.</p>
     </div>
     ${clientBottomNav("profile")}
   `;
+  // карточка «Мои данные и услуги»: клиент сам ведёт телефон/контакты, услуги врачом
+  initClientInfoCard(a);
+  // напоминания: текущие настройки + сохранение по изменению
+  {
+    const cfg = await getRemindCfg();
+    const permEl = $("#rem_perm",a);
+    if(window.Notification && Notification.permission==="default" && cfg.enabled) permEl.style.display="";
+    $("#rem_on",a).checked = cfg.enabled;
+    $("#rem_weight",a).value = cfg.weightTime;
+    $("#rem_diary",a).value = cfg.diaryTime;
+    const bPerm = $("#b_rem_perm",a);
+    if(bPerm) bPerm.onclick = async ()=>{
+      const p = await Notification.requestPermission();
+      if(p==="granted"){ permEl.style.display="none"; toast("Уведомления разрешены"); scheduleReminders() }
+      else toast("Не разрешено — напоминание покажем при входе в приложение");
+    };
+    const save = async ()=>{
+      await setRemindCfg({enabled:$("#rem_on",a).checked, weightTime:$("#rem_weight",a).value||"08:30", diaryTime:$("#rem_diary",a).value||"20:00"});
+      scheduleReminders();
+    };
+    ["rem_on","rem_weight","rem_diary"].forEach(id=>{ $("#"+id,a).onchange = save });
+  }
   $("#b_reset",a).onclick = async ()=>{
     if(!confirm("Точно стереть все данные с этого устройства?")) return;
+    applyBrand(null); // вернуть стандартную тему приложения
     const keys = await idbKeys();
     for(const k of keys){
       const sk = String(k);
-      if(sk.startsWith("user:")||sk.startsWith("diary:")||sk.startsWith("weight:")||sk.startsWith("messages:")||sk.startsWith("notes:")||sk.startsWith("menu:")||sk==="session"||sk==="clients"){
+      if(sk.startsWith("user:")||sk.startsWith("diary:")||sk.startsWith("weight:")||sk.startsWith("messages:")||sk.startsWith("notes:")||sk.startsWith("menu:")||sk.startsWith("water:")||sk.startsWith("meas:")||sk.startsWith("survey:")||sk.startsWith("habits:")||sk.startsWith("shopping:")||sk==="session"||sk==="clients"){
         await idbDel(k);
       }
     }
@@ -1787,9 +3297,141 @@ async function renderClientProfile(a){
   };
 }
 
+/* «Мои данные и услуги» (клиент): телефон и контакты правит сам клиент,
+   заметки врача и услуги — только просмотр (заметки приватны, не показываем). */
+async function initClientInfoCard(a){
+  const c = state.user;
+  const box = $("#cp_info",a);
+  if(!box) return;
+  let info = (await idbGet("info:"+c.id))||{};
+  if(await ensureSupabase()){
+    const ri = await sbFetch("info:"+c.id);
+    if(ri){ info=ri; await idbSet("info:"+c.id,ri) }
+  }
+  const svc = Array.isArray(info.services)?info.services:[];
+  box.innerHTML = `
+    <div class="field"><label>Телефон</label><input id="ci_phone" type="tel" inputmode="tel" value="${esc(info.phone||"")}" placeholder="+7 900 000-00-00"></div>
+    <div class="field"><label>Контакты (e-mail, Telegram…)</label><textarea id="ci_contacts" placeholder="Как с вами связаться">${esc(info.contacts||"")}</textarea></div>
+    <button class="btn btn-outline btn-sm" id="ci_save">Сохранить контакты</button>
+    <div class="divider mt8"></div>
+    <div class="small muted mb8">Мои услуги:</div>
+    ${svc.length?svc.map(s=>`<div class="kv"><span class="k">${esc(s.name)}</span><span class="v">${esc([s.date,s.price?s.price+" ₽":""].filter(Boolean).join(" · ")||"—")}</span></div>`).join(""):`<p class="small muted">Пока нет — врач добавит услуги в вашей карточке.</p>`}
+  `;
+  $("#ci_save",box).onclick = async ()=>{
+    const prev = (await idbGet("info:"+c.id))||{};
+    const info2 = {...prev, phone:$("#ci_phone",box).value.trim(), contacts:$("#ci_contacts",box).value.trim()};
+    await idbSet("info:"+c.id, info2);
+    if(await ensureSupabase()) await sbUpsert("info:"+c.id, info2);
+    toast("Контакты сохранены");
+  };
+}
+
+/* ---------- Анкета здоровья (клиент) ---------- */
+/* Расширенные параметры для нутрициолога: цель, образ жизни, ЖКТ,
+   хронические заболевания, лекарства. Хранится в профиле клиента
+   (user:<id>) — врач видит в карточке сразу после сохранения. */
+async function renderClientHealth(a){
+  const c = state.user;
+  if(!c||c.role!=="client"){ navigate("client_home"); return }
+  const h = c.health||{};
+  const sel = (v,cur)=>v===cur?" selected":"";
+  a.innerHTML = `
+    <div class="topbar">
+      <button class="btn-icon btn-outline" onclick="navigate('client_profile')">←</button>
+      <h1>Анкета здоровья</h1>
+    </div>
+    <div class="screen">
+      <div class="card" style="background:var(--primary-lighter);border:1px solid var(--primary-light)">
+        <div class="small muted">Эти данные видит только ваш врач — по ним он точнее составит рацион и оценит прогресс.</div>
+      </div>
+      <div class="section-title">Цель</div>
+      <div class="card">
+        <div class="field-row">
+          <div class="field"><label>Желаемый вес, кг</label><input id="h_target" type="number" inputmode="decimal" step="0.1" value="${c.targetWeight||""}" placeholder="напр. 68"></div>
+          <div class="field"><label>Срок, месяцев</label><input id="h_months" type="number" inputmode="numeric" value="${h.targetMonths||""}" placeholder="напр. 6"></div>
+        </div>
+      </div>
+      <div class="section-title">Образ жизни</div>
+      <div class="card">
+        <div class="field-row">
+          <div class="field"><label>Сон, часов в сутки</label><input id="h_sleep" type="number" inputmode="numeric" value="${h.sleep||""}" placeholder="8"></div>
+          <div class="field"><label>Уровень стресса</label>
+            <select id="h_stress">
+              <option value="">— не указано —</option>
+              <option${sel("Низкий",h.stress)}>Низкий</option>
+              <option${sel("Средний",h.stress)}>Средний</option>
+              <option${sel("Высокий",h.stress)}>Высокий</option>
+            </select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Вода сейчас, стаканов в день</label><input id="h_water" type="number" inputmode="numeric" value="${h.waterDay||""}" placeholder="4"></div>
+          <div class="field"><label>Кофе, чашек в день</label><input id="h_coffee" type="number" inputmode="numeric" value="${h.coffee||""}" placeholder="2"></div>
+        </div>
+        <div class="field"><label>Алкоголь</label>
+          <select id="h_alcohol">
+            <option value="">— не указано —</option>
+            <option${sel("Не употребляю",h.alcohol)}>Не употребляю</option>
+            <option${sel("Редко (1–2 раза в месяц)",h.alcohol)}>Редко (1–2 раза в месяц)</option>
+            <option${sel("1–3 раза в неделю",h.alcohol)}>1–3 раза в неделю</option>
+            <option${sel("Почти каждый день",h.alcohol)}>Почти каждый день</option>
+          </select></div>
+        <div class="field"><label>Курение</label>
+          <select id="h_smoke">
+            <option value="">— не указано —</option>
+            <option${sel("Не курю",h.smoking)}>Не курю</option>
+            <option${sel("Курю",h.smoking)}>Курю</option>
+            <option${sel("Бросаю",h.smoking)}>Бросаю</option>
+          </select></div>
+        <div class="field"><label>Тренировки и активность (вид, сколько раз в неделю)</label><input id="h_train" value="${esc(h.train||"")}" placeholder="напр. йога 2 р/нед, прогулки 8000 шагов"></div>
+        ${c.sex==="f"?`<div class="field"><label>Цикл / особое состояние</label>
+          <select id="h_cycle">
+            <option value="">— не указано —</option>
+            <option${sel("Регулярный",h.cycle)}>Регулярный</option>
+            <option${sel("Нерегулярный",h.cycle)}>Нерегулярный</option>
+            <option${sel("Нет (менопауза)",h.cycle)}>Нет (менопауза)</option>
+            <option${sel("Беременность",h.cycle)}>Беременность</option>
+            <option${sel("Лактация (ГВ)",h.cycle)}>Лактация (ГВ)</option>
+          </select></div>`:""}
+      </div>
+      <div class="section-title">Здоровье</div>
+      <div class="card">
+        <div class="field"><label>ЖКТ / пищеварение (жалобы)</label><input id="h_gi" value="${esc(h.gi||"")}" placeholder="напр. вздутие после молочного"></div>
+        <div class="field"><label>Хронические заболевания, диагнозы</label><input id="h_chronic" value="${esc(h.chronic||"")}" placeholder="напр. гипотиреоз, СД 2 типа"></div>
+        <div class="field"><label>Лекарства и БАДы</label><input id="h_meds" value="${esc(h.meds||"")}" placeholder="напр. левотироксин 50 мкг, витамин D"></div>
+        <div class="field"><label>Что ещё важно знать врачу</label><textarea id="h_note" placeholder="напр. работаю по сменам, ужин после 22:00">${esc(h.note||"")}</textarea></div>
+        <button class="btn btn-primary" id="h_save">Сохранить анкету</button>
+      </div>
+    </div>
+    ${clientBottomNav("profile")}
+  `;
+  $("#h_save",a).onclick = async ()=>{
+    c.health = {
+      targetMonths: +$("#h_months",a).value || null,
+      sleep: +$("#h_sleep",a).value || null,
+      stress: $("#h_stress",a).value,
+      waterDay: +$("#h_water",a).value || null,
+      coffee: +$("#h_coffee",a).value || null,
+      alcohol: $("#h_alcohol",a).value,
+      smoking: $("#h_smoke",a).value,
+      train: $("#h_train",a).value.trim(),
+      gi: $("#h_gi",a).value.trim(),
+      chronic: $("#h_chronic",a).value.trim(),
+      meds: $("#h_meds",a).value.trim(),
+      cycle: c.sex==="f" ? $("#h_cycle",a).value : "",
+      note: $("#h_note",a).value.trim()
+    };
+    c.targetWeight = +$("#h_target",a).value || null;
+    await Store.setClient(c);
+    if(await ensureSupabase()) sbUpsert("user:"+c.id, c);
+    toast("Анкета сохранена — врач увидит её в вашей карточке");
+    navigate("client_profile");
+  };
+}
+
 /* ---------- Настройки (общий экран) ---------- */
 async function renderSettings(a){
   const doctor = await Store.getDoctor();
+  const drec = doctor&&doctor.code ? await getDoctorRec(doctor.code) : null;
   a.innerHTML = `
     <div class="topbar">
       <button class="btn-icon btn-outline" onclick="navigate('${state.user&&state.user.role==="doctor"?"doctor_home":"client_home"}')">←</button>
@@ -1807,14 +3449,123 @@ async function renderSettings(a){
         <div class="field"><label>Специализация</label><input id="d_spec" value="${esc(doctor.spec||"")}"></div>
         <div class="field"><label>О себе</label><textarea id="d_bio">${esc(doctor.bio||"")}</textarea></div>
         <button class="btn btn-primary" id="d_save">Сохранить профиль</button>
-      </div>`:""}
+      </div>
+      ${doctor.code?`<div class="section-title">Брендинг кабинета</div>
+      <div class="card">
+        <p class="hint mb8">Цвет и эмодзи-логотип увидят ваши клиенты — приложение и карточка кабинета окрасятся в ваш стиль.</p>
+        <div class="flex gap8">
+          <div class="field" style="flex:1"><label>Акцентный цвет</label><input id="br_color" type="color" value="${(drec&&drec.brand&&drec.brand.color)||"#0EA5E9"}" style="height:44px;padding:4px"></div>
+          <div class="field" style="flex:1"><label>Эмодзи-лого</label><input id="br_emoji" value="${esc(drec&&drec.brand?drec.brand.emoji||"":"")}" placeholder="🌿 🥗 ✨" maxlength="2"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="br_save">Сохранить брендинг</button>
+      </div>
+      <div class="section-title">Уведомления о сообщениях</div>
+      <div class="card">
+        <p class="hint mb8">Звук + системное уведомление при новом сообщении клиента (пока приложение открыто) и счётчик в заголовке вкладки.</p>
+        <button class="btn btn-outline btn-sm" id="b_notify">${(window.Notification&&Notification.permission==="granted")?"🔔 Уведомления включены":"🔕 Разрешить уведомления"}</button>
+      </div>`:""}`:""}
       <div class="section-title">Экспорт данных</div>
       <div class="card"><button class="btn btn-outline" id="b_export">Скачать все данные (JSON)</button></div>
       <div class="section-title">О приложении</div>
-      <div class="card"><p class="small muted">Рацион v1.0 — приложение для ведения клиентов нутрициологом. Данные хранятся на устройстве и автоматически синхронизируются с облаком.</p></div>
+      <div class="card">
+        <p class="small muted mb8">«Рацион» v2.1 — платформа ведения клиентов нутрициологом: кабинет врача, дневники клиентов, чат, меню и заметки. Данные хранятся на устройстве и синхронизируются с облаком.</p>
+        <p class="small muted mb8">© 2026 ${esc(APP_OWNER)}. Все права защищены. Приложение распространяется через врачей (вход по коду кабинета) и предоставляется по проприетарной лицензии: копирование, продажа, передача третьим лицам и модификация запрещены без письменного согласия правообладателя.</p>
+        <button class="btn btn-outline btn-sm" id="b_lic">📜 Лицензионное соглашение</button>
+        <div id="lic_text" style="display:none;margin-top:10px">
+          <p class="small muted">1. Правообладатель — ${esc(APP_OWNER)}. Программа «Рацион» является объектом авторского права; исключительные права принадлежат правообладателю.</p>
+          <p class="small muted">2. Врач (пользователь) получает неисключительное право использовать программу в личной практике для ведения своих клиентов на срок действия доступа, выданного техподдержкой.</p>
+          <p class="small muted">3. Запрещено: копировать и распространять файлы приложения; передавать код кабинета третьим лицам; работать с клиентами, не подключёнными к вашему кабинету; использовать программу для создания конкурирующего продукта; удалять или изменять знаки охраны авторского права.</p>
+          <p class="small muted">4. Клиент использует программу только для взаимодействия со своим врачом. Техподдержка вправе приостановить доступ при нарушении лицензии.</p>
+          <p class="small muted">5. Программа предоставляется «как есть»; правообладатель не отвечает за упущенную выгоду пользователя, но обеспечивает сохранность данных в облаке и техническую поддержку.</p>
+          <p class="small muted">Полная версия лицензии передаётся правообладателем вместе с кодом кабинета (файл LICENSE.txt).</p>
+        </div>
+      </div>
+      <div class="section-title">📲 Приложение для клиентов</div>
+      <div class="card" style="text-align:center">
+        <img id="share_qr" alt="QR-код приложения" style="width:180px;height:180px;max-width:100%;border-radius:10px;background:#fff">
+        <div class="small muted" id="share_link" style="word-break:break-all;margin:6px 0"></div>
+        <div class="flex" style="gap:8px">
+          <button class="btn btn-outline btn-sm" id="b_copy_link" style="flex:1">📋 Ссылка</button>
+          <button class="btn btn-outline btn-sm" id="b_share_app" style="flex:1">📤 Поделиться</button>
+        </div>
+        <p class="hint mt8">Покажите QR клиенту — камера телефона сама откроет установку. «Поделиться» отправит ссылку в WhatsApp, Telegram или SMS.</p>
+      </div>
+      <div class="section-title">💾 Бэкап кабинета</div>
+      <div class="card">
+        <p class="small muted mb8">Один файл со всеми клиентами, дневниками, чатами, весом и привычками. Держите свежую копию на своём компьютере или в облаке.</p>
+        <div class="flex" style="gap:8px">
+          <button class="btn btn-outline btn-sm" id="b_backup_dl" style="flex:1">⬇️ Скачать бэкап</button>
+          <button class="btn btn-outline btn-sm" id="b_backup_up" style="flex:1">⬆️ Восстановить</button>
+        </div>
+        <input type="file" id="b_backup_file" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="section-title">Кабинет</div>
+      <div class="card" style="text-align:center">
+        <button class="btn btn-ghost btn-sm" id="b_logout" style="color:var(--danger);margin:0 auto">🚪 Выйти из кабинета${doctor?" врача":""}</button>
+        <p class="hint mt4">Данные сохранятся — вернуться можно по коду кабинета.</p>
+      </div>
     </div>
     ${doctorBottomNav("settings")}
   `;
+  // QR и ссылка приложения: клиент наводит камеру — открывается установка
+  {
+    const appUrl = location.origin + location.pathname;
+    const img = $("#share_qr",a), lk = $("#share_link",a);
+    if(img) img.src = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=10&color=15-23-42&bgcolor=255-255-255&data=" + encodeURIComponent(appUrl);
+    if(lk) lk.textContent = appUrl;
+    const bcl=$("#b_copy_link",a);
+    if(bcl) bcl.onclick=()=>{ if(navigator.clipboard) navigator.clipboard.writeText(appUrl).then(()=>toast("Ссылка скопирована")).catch(()=>toast(appUrl)); else toast(appUrl) };
+    const bsh=$("#b_share_app",a);
+    if(bsh) bsh.onclick=()=>{ if(navigator.share) navigator.share({title:"Рацион — приложение",url:appUrl}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(appUrl).then(()=>toast("Скопировано — вставьте в мессенджер")).catch(()=>{}); else toast(appUrl) };
+  }
+  // бэкап кабинета: скачивание и восстановление из файла
+  const bdl=$("#b_backup_dl",a);
+  if(bdl) bdl.onclick = async ()=>{
+    try{
+      toast("Собираем бэкап...");
+      const b=await collectBackup();
+      const blob=new Blob([JSON.stringify(b)],{type:"application/json"});
+      const a2=document.createElement("a");
+      a2.href=URL.createObjectURL(blob);
+      a2.download=`ration_backup_${b.code}_${b.at.slice(0,10)}.json`;
+      a2.click();
+      setTimeout(()=>URL.revokeObjectURL(a2.href),5000);
+      toast(`Бэкап готов: ${Object.keys(b.data).length} блоков данных`);
+    }catch(e){ toast(e.message||"Ошибка бэкапа") }
+  };
+  const bup=$("#b_backup_up",a);
+  if(bup) bup.onclick=()=>$("#b_backup_file",a).click();
+  const bfile=$("#b_backup_file",a);
+  if(bfile) bfile.onchange=async ()=>{
+    const f=bfile.files[0]; if(!f) return;
+    try{
+      const b=JSON.parse(await f.text());
+      if(!b||b.v!==1||!b.data) throw new Error("Это не файл бэкапа «Рацион»");
+      if(!confirm(`Восстановить бэкап кабинета ${b.code||""} от ${(b.at||"").slice(0,10)}?\n\n${Object.keys(b.data).length} блоков данных будет записано поверх текущих (и в облако).`)) return;
+      toast("Восстанавливаем...");
+      const n=await restoreBackup(b);
+      toast(`Восстановлено: ${n} блоков. Обновляю...`);
+      render();
+    }catch(e){ toast(e.message||"Ошибка восстановления") }
+    bfile.value="";
+  };
+  $("#b_logout",a).onclick = ()=>doLogout();
+  if(doctor&&doctor.code){
+    $("#br_save",a).onclick = async ()=>{
+      const rec = await getDoctorRec(doctor.code);
+      if(!rec){ toast("Нет связи с облаком — брендинг сохраняется туда"); return }
+      rec.brand = {color:$("#br_color",a).value, emoji:$("#br_emoji",a).value.trim().slice(0,2)};
+      await sbUpsert("doctor:"+doctor.code, rec);
+      applyBrand(rec.brand);
+      toast("Брендинг сохранён — клиенты увидят его при следующем входе");
+    };
+    $("#b_notify",a).onclick = async ()=>{
+      if(!window.Notification){ toast("Браузер не поддерживает уведомления"); return }
+      const p = Notification.permission==="granted" ? "granted" : await Notification.requestPermission();
+      if(p==="granted"){ $("#b_notify",a).textContent="🔔 Уведомления включены"; toast("Включены — при новом сообщении будет звук") }
+      else toast("Разрешение не выдано — проверьте настройки браузера");
+    };
+  }
   if(doctor){
     $("#d_save",a).onclick = async ()=>{
       doctor.name=$("#d_name",a).value.trim()||"Врач";
@@ -1825,6 +3576,10 @@ async function renderSettings(a){
       toast("Профиль сохранён");
     };
   }
+  $("#b_lic",a).onclick = ()=>{
+    const t = $("#lic_text",a);
+    if(t) t.style.display = t.style.display==="none"?"":"none";
+  };
   $("#b_export",a).onclick = async ()=>{
     const data = await Store.exportAll();
     const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -1858,6 +3613,26 @@ function makeWeightChart(w){
     </svg></div>`;
 }
 
+/* ---------- График самочувствия (SVG, 4 линии) ---------- */
+function makeSurveyChart(entries){
+  if(!entries||entries.length<2) return "";
+  const colors = {energy:"#0EA5E9", hunger:"#F59E0B", mood:"#10B981", diet:"#8B5CF6"};
+  const es = [...entries].sort((a,b)=>a.week.localeCompare(b.week));
+  const W=320, H=170, pad=26;
+  const x = i => pad + i*(W-2*pad)/(es.length-1);
+  const y = v => H-pad - (v-1)/4*(H-2*pad);
+  let grid = [1,3,5].map(v=>`<line x1="${pad}" x2="${W-pad}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0" stroke-width="1"/><text x="${pad-6}" y="${y(v)+3}" font-size="9" fill="#94A3B8" text-anchor="end">${v}</text>`).join("");
+  let lines = "";
+  for(const q of SURVEY_QS){
+    const pts = es.map((e,i)=>`${i===0?"M":"L"}${x(i)},${y(e[q.k]||3)}`).join(" ");
+    lines += `<path d="${pts}" fill="none" stroke="${colors[q.k]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    es.forEach((e,i)=>{ lines += `<circle cx="${x(i)}" cy="${y(e[q.k]||3)}" r="2.5" fill="${colors[q.k]}"/>` });
+  }
+  const labels = es.map((e,i)=>(es.length<=8||i===0||i===es.length-1)?`<text x="${x(i)}" y="${H-6}" font-size="9" fill="#64748B" text-anchor="middle">${fmtDate(e.week)}</text>`:"").join("");
+  const legend = SURVEY_QS.map(q=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#475569"><span style="width:8px;height:8px;border-radius:2px;background:${colors[q.k]};display:inline-block"></span>${q.t.replace(" в течение дня","").replace("Соблюдение рациона","Рацион")}</span>`).join("");
+  return `<div class="chart-wrap"><svg class="chart-svg" viewBox="0 0 ${W} ${H}">${grid}${lines}${labels}</svg><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${legend}</div></div>`;
+}
+
 /* ---------- Кольцо прогресса (SVG) ---------- */
 function makeRing(val, target, label, size=110){
   const pct = target>0 ? clamp(val/target,0,1) : 0;
@@ -1881,8 +3656,42 @@ if("serviceWorker" in navigator){
 
 /* ---------- Старт ---------- */
 boot();
-</script>
 
+/* ---------- PWA: кнопка «Установить» на главный экран (Android/Chrome) ---------- */
+(function () {
+  try {
+    // Уже установлено (запущено как приложение) — кнопка не нужна
+    if (window.matchMedia("(display-mode: standalone)").matches) return;
+    let deferred = null;
+    const st = document.createElement("style");
+    st.textContent =
+      "#b_pwa{position:fixed;left:14px;right:14px;bottom:14px;z-index:9999;display:none;" +
+      "padding:13px 18px;border:0;border-radius:12px;background:var(--primary,#2d7ab3);color:#fff;" +
+      "font-size:16px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}";
+    document.head.appendChild(st);
+    const b = document.createElement("button");
+    b.id = "b_pwa";
+    b.type = "button";
+    b.textContent = "📲 Установить «Рацион» на телефон";
+    b.addEventListener("click", async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      try { await deferred.userChoice; } catch (e) {}
+      deferred = null;
+      b.style.display = "none";
+    });
+    document.body.appendChild(b);
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferred = e;
+      b.style.display = "block";
+    });
+    window.addEventListener("appinstalled", () => {
+      deferred = null;
+      b.style.display = "none";
+    });
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>

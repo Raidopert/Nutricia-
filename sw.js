@@ -3,11 +3,13 @@
    чтобы оно открывалось офлайн. Данные хранятся в IndexedDB,
    поэтому работают без сети. Стратегия: stale-while-revalidate
    для оболочки; запросы к Supabase не кешируем (проходят насквозь). */
-const CACHE = "ration-v1";
+const CACHE = "ration-v12";
 const ASSETS = [
   "./",
   "./index.html",
+  "./install.html",
   "./manifest.json",
+  "./bg-sky.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
@@ -28,6 +30,20 @@ self.addEventListener("activate", (e) => {
     )
   );
   self.clients.claim();
+});
+
+/* Отложенные напоминания (TimestampTrigger) и клик по уведомлению:
+   открываем/фокусируем приложение. */
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if ("focus" in c) return c.focus();
+      }
+      return self.clients.openWindow((e.notification.data && e.notification.data.url) || "./index.html");
+    })
+  );
 });
 
 self.addEventListener("fetch", (e) => {
